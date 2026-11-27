@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Forderung – DropChat</title>
+<meta name="referrer" content="no-referrer" />
+<meta name="robots" content="noindex" />
+<meta name="description" content="Deine Forderung in DropChat ansehen und überweisen." />
+<link rel="icon" href="../favicon.png" type="image/png" />
+<meta name="theme-color" content="#FFFFFF" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  .f-seite { padding-top: 24px; }
+  .f-hallo { font-size: 15px; line-height: 20px; color: var(--text-2); }
+  .f-titel { margin-top: 4px; font-size: 26px; line-height: 32px; font-weight: 800; letter-spacing: -0.5px; }
+  .f-karte { margin-top: 20px; padding: 16px; display: flex; flex-direction: column; gap: 12px; border-radius: 20px 20px 20px 6px; }
+  .f-kopf { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 700; }
+  .f-icon { width: 32px; height: 32px; border-radius: 10px; background: var(--flaeche); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .f-status { margin-left: auto; font-size: 13px; font-weight: 700; color: var(--akzent-dunkel); }
+  .f-betrag { font-size: 34px; line-height: 40px; font-weight: 800; letter-spacing: -1px; }
+  .f-betrag-unter { font-size: 13px; line-height: 18px; color: var(--text-2); }
+  .f-drop { padding: 10px 12px; display: flex; align-items: center; gap: 10px; border: 1px solid var(--rand); border-radius: 14px; }
+  .f-drop-icon { width: 36px; height: 36px; border-radius: 12px; background: var(--flaeche); color: var(--akzent-dunkel); font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .f-drop-name { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 6px; font-size: 15px; font-weight: 700; }
+  .f-drop-name small { font-size: 12px; font-weight: 500; color: var(--text-2); }
+  .f-drop-summe { font-size: 15px; font-weight: 700; }
+  .f-ueberweisen { margin-top: 24px; }
+  .f-ueberweisen h2 { margin-bottom: 4px; font-size: 15px; line-height: 20px; font-weight: 700; }
+  .f-liste { list-style: none; }
+  .f-zeile { min-height: 60px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--linie); }
+  .f-zeile:last-child { border-bottom: 0; }
+  .f-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .f-label { font-size: 12px; line-height: 16px; color: var(--text-2); }
+  .f-wert { font-size: 15px; line-height: 20px; font-weight: 600; overflow-wrap: anywhere; }
+  .f-kopiert { font-size: 13px; font-weight: 600; color: var(--akzent-dunkel); }
+  .f-kopieren { width: 44px; height: 44px; margin-right: -10px; border: 0; border-radius: 22px; background: transparent; display: flex; align-items: center; justify-content: center; flex-shrink: 0; cursor: pointer; }
+  .f-kopieren:focus-visible { outline: 2px solid var(--akzent); }
+  .f-hinweis { margin-top: 12px; font-size: 13px; line-height: 1.55; color: var(--text-2); }
+  .f-knoepfe { margin-top: 24px; display: flex; }
+  .f-knopf { flex: 1; min-height: 56px; border-radius: var(--r-pille); background: var(--akzent-dunkel); color: var(--weiss); font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; text-decoration: none; }
+  .f-knopf:hover { background: var(--akzent); }
+  .f-durchgestrichen .f-betrag, .f-durchgestrichen .f-drop-summe { text-decoration: line-through; color: var(--text-3); }
+  .f-leer { margin-top: 48px; text-align: center; color: var(--text-2); font-size: 15px; line-height: 1.55; }
+  .f-leer strong { display: block; margin-bottom: 6px; color: var(--text); font-size: 20px; }
+  .f-wahl-liste { margin-top: 16px; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .f-wahl-knopf { width: 100%; min-height: 56px; padding: 0 20px; border: 1px solid var(--rand); border-radius: var(--r-pille); background: var(--weiss); color: var(--text); font: inherit; font-size: 17px; font-weight: 700; display: flex; align-items: center; justify-content: space-between; cursor: pointer; }
+  .f-wahl-knopf small { font-size: 15px; font-weight: 600; color: var(--text-2); }
+  .f-wahl-knopf:focus-visible { outline: 2px solid var(--akzent); }
+  .f-andere { margin-top: 8px; padding: 0; border: 0; background: none; color: var(--akzent-dunkel); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+  <header class="kopf">
+    <div class="kopf-innen">
+      <a class="zurueck" href="../index.html" aria-label="Zur Startseite">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
+        <span class="zurueck-text">DropChat</span>
+      </a>
+      <h1 class="kopf-titel">Forderung</h1>
+    </div>
+  </header>
+
+  <main class="seite f-seite">
+    <p id="laden" class="f-leer" role="status">Lade deine Forderung …</p>
+
+    <div id="ungueltig" class="f-leer" hidden>
+      <strong>Dieser Link ist nicht mehr gültig.</strong>
+      Frag bei der Person nach, die dir den Link geschickt hat. Sie kann dir einen neuen schicken.
+    </div>
+
+    <div id="wahl" hidden>
+      <p class="f-hallo" id="wahlHallo"></p>
+      <h2 class="f-titel">Wer bist du?</h2>
+      <ul class="f-wahl-liste" id="wahlListe"></ul>
+    </div>
+
+    <div id="inhalt" hidden>
+      <p class="f-hallo" id="hallo"></p>
+      <button type="button" class="f-andere" id="andere" hidden>Nicht du? Andere Person wählen</button>
+      <h2 class="f-titel" id="titel"></h2>
+
+      <article class="karte f-karte" id="karte">
+        <div class="f-kopf">
+          <span class="f-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5B3FD9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z" /><path d="M9 8h6" /><path d="M9 12h6" /></svg>
+          </span>
+          <span>Forderung</span>
+          <span class="f-status" id="status" hidden></span>
+        </div>
+        <div>
+          <div class="f-betrag" id="betrag"></div>
+          <div class="f-betrag-unter">das zahlst du</div>
+        </div>
+        <div class="f-drop" id="drop" hidden>
+          <span class="f-drop-icon" id="dropIcon"></span>
+          <span class="f-drop-name"><span id="dropName"></span><small id="dropDatum"></small></span>
+          <span class="f-drop-summe" id="dropSumme"></span>
+        </div>
+      </article>
+
+      <section class="f-ueberweisen" id="ueberweisen">
+        <h2>Überweisen an</h2>
+        <ul class="f-liste" id="liste"></ul>
+        <p class="f-hinweis" id="hinweis"></p>
+      </section>
+
+      <div class="f-knoepfe"><a class="f-knopf" href="/app">In DropChat sehen</a></div>
+    </div>
+  </main>
+
+  <footer class="fusszeile">
+    <nav class="fuss-zeile" aria-label="Weitere Seiten">
+      <a href="../index.html">Mehr über DropChat</a>
+    </nav>
+  </footer>
+
+  <script>
+    // Daten holt die Edge Function forderung-link (ohne Anmeldung): einen Anteil oder (gemeinsamer Link) die Schuldner ohne DropChat.
+    var FUNKTION = 'https://egrepwynlnfkkrlnessa.supabase.co/functions/v1/forderung-link';
+    var $ = function (id) { return document.getElementById(id); };
+
+    function euro(cent) { return Math.floor(cent / 100) + ',' + String(cent % 100).padStart(2, '0'); }
+    function iban(text) { return text.replace(/\s+/g, '').replace(/(.{4})/g, '$1 ').trim(); }
+
+    function vor(datum) {
+      var tage = Math.round((new Date().setHours(0, 0, 0, 0) - new Date(datum).setHours(0, 0, 0, 0)) / 86400000);
+      if (tage <= 0) return 'heute';
+      if (tage === 1) return 'gestern';
+      if (tage < 7) return 'vor ' + tage + 'd';
+      return new Date(datum).toLocaleDateString('de-AT', { day: 'numeric', month: 'short' });
+    }
+
+    function zeile(label, wert, kopierwert) {
+      var li = document.createElement('li');
+      li.className = 'f-zeile';
+      var text = document.createElement('span');
+      text.className = 'f-text';
+      var l = document.createElement('span');
+      l.className = 'f-label';
+      l.textContent = label;
+      var w = document.createElement('span');
+      w.className = 'f-wert';
+      w.textContent = wert;
+      text.append(l, w);
+      var ok = document.createElement('span');
+      ok.className = 'f-kopiert';
+      ok.setAttribute('role', 'status');
+      var knopf = document.createElement('button');
+      knopf.type = 'button';
+      knopf.className = 'f-kopieren';
+      knopf.setAttribute('aria-label', label + ' kopieren');
+      knopf.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5B3FD9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg>';
+      knopf.onclick = function () {
+        kopieren(kopierwert).then(
+          function () { ok.textContent = 'Kopiert'; setTimeout(function () { ok.textContent = ''; }, 2000); },
+          function (fehler) { console.error('Kopieren fehlgeschlagen', fehler); ok.textContent = 'Nicht kopiert'; }
+        );
+      };
+      li.append(text, ok, knopf);
+      return li;
+    }
+
+    function kopierenAltmodisch(text) {
+      var feld = document.createElement('textarea');
+      feld.value = text;
+      document.body.appendChild(feld);
+      feld.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { console.error('Kopieren nicht möglich', e); }
+      feld.remove();
+      return ok ? Promise.resolve() : Promise.reject(new Error('Kopieren nicht möglich'));
+    }
+
+    function kopieren(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text).catch(function (fehler) {
+          console.warn('Zwischenablage verweigert, versuche den alten Weg', fehler);
+          return kopierenAltmodisch(text);
+        });
+      }
+      return kopierenAltmodisch(text);
+    }
+
+    // daten: { status: 'offen'|'bezahlt'|'geloescht', schuldner, ersteller, betrag_cent, gesamt_cent, haendler, datum,
+    //          zweck_code, empfaenger_name, empfaenger_iban }
+    function forderungZeigen(d) {
+      $('wahl').hidden = true;
+      $('laden').hidden = true;
+      $('ungueltig').hidden = true;
+      $('inhalt').hidden = false;
+      document.title = d.ersteller + ' fordert ' + euro(d.betrag_cent) + ' € – DropChat';
+      $('hallo').textContent = 'Hallo ' + d.schuldner + ',';
+      $('titel').textContent = d.ersteller + ' fordert ' + euro(d.betrag_cent) + ' € von dir';
+      $('betrag').textContent = euro(d.betrag_cent) + ' €';
+      $('drop').hidden = !d.haendler;
+      if (d.haendler) {
+        $('dropIcon').textContent = d.haendler.charAt(0).toUpperCase();
+        $('dropName').textContent = d.haendler;
+        $('dropDatum').textContent = d.datum ? vor(d.datum) : '';
+        $('dropSumme').textContent = euro(d.gesamt_cent) + ' €';
+      }
+      var offen = d.status === 'offen';
+      $('karte').classList.toggle('f-durchgestrichen', d.status === 'geloescht');
+      $('status').hidden = offen;
+      $('status').textContent = d.status === 'bezahlt' ? 'Bezahlt ✓' : 'Gelöscht';
+      $('ueberweisen').hidden = !offen;
+      if (d.status === 'geloescht') $('titel').textContent = d.ersteller + ' hat die Forderung gelöscht';
+      if (d.status === 'bezahlt') $('titel').textContent = 'Das ist schon bezahlt. Danke!';
+      var liste = $('liste');
+      liste.replaceChildren(
+        zeile('Empfänger', d.empfaenger_name, d.empfaenger_name),
+        zeile('IBAN', iban(d.empfaenger_iban), d.empfaenger_iban.replace(/\s+/g, '')),
+        zeile('Betrag', euro(d.betrag_cent) + ' €', euro(d.betrag_cent)),
+        zeile('Zweck-Code', d.zweck_code, d.zweck_code)
+      );
+      $('hinweis').textContent = 'Gib den Zweck-Code genau so an, dann sieht ' + d.ersteller + ' sofort, dass du bezahlt hast.';
+    }
+
+    // Gemeinsamer Link (mehrere Schuldner ohne DropChat): erst den eigenen Namen wählen, dann nur der eigene Anteil.
+    function wahlZeigen(g) {
+      $('laden').hidden = true;
+      $('inhalt').hidden = true;
+      $('wahl').hidden = false;
+      $('wahlHallo').textContent = g.ersteller + ' hat eine Forderung in DropChat eingetragen.';
+      $('wahlListe').replaceChildren.apply($('wahlListe'), g.personen.map(function (p) {
+        var li = document.createElement('li');
+        var knopf = document.createElement('button');
+        knopf.type = 'button';
+        knopf.className = 'f-wahl-knopf';
+        var name = document.createElement('span');
+        name.textContent = p.schuldner;
+        var betrag = document.createElement('small');
+        betrag.textContent = p.status === 'bezahlt' ? 'bezahlt' : euro(p.betrag_cent) + ' €';
+        knopf.append(name, betrag);
+        knopf.onclick = function () {
+          forderungZeigen(Object.assign({}, g, p));
+          $('andere').hidden = false;
+          window.scrollTo(0, 0);
+        };
+        li.append(knopf);
+        return li;
+      }));
+      $('andere').onclick = function () { wahlZeigen(g); };
+    }
+
+    function ungueltigZeigen() {
+      $('wahl').hidden = true;
+      $('laden').hidden = true;
+      $('inhalt').hidden = true;
+      $('ungueltig').hidden = false;
+    }
+
+    function forderungLaden() {
+      var token = new URLSearchParams(location.search).get('t');
+      if (!token) return ungueltigZeigen();
+      fetch(FUNKTION + '?t=' + encodeURIComponent(token))
+        .then(function (r) {
+          if (r.status === 404) return null;
+          if (!r.ok) throw new Error('Antwort ' + r.status);
+          return r.json();
+        })
+        .then(function (d) { return !d ? ungueltigZeigen() : d.gruppe ? (d.personen.length ? wahlZeigen(d) : ungueltigZeigen()) : forderungZeigen(d); })
+        .catch(function (fehler) {
+          console.error('Forderung nicht geladen', fehler);
+          $('laden').hidden = false;
+          $('laden').textContent = 'Das hat nicht geklappt. Bitte versuch es gleich noch einmal.';
+        });
+    }
+
+    forderungLaden();
+  </script>
+</body>
+</html>
