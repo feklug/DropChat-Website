@@ -26,21 +26,23 @@
   <main class="seite">
 
     <p class="einleitung">
-      Datenschutzerklärung für die mobile Applikation und Website von DropChat. Fassung gültig ab 1.11.2026.
+      Datenschutzerklärung für die mobile Applikation und Website von DropChat. Fassung gültig ab 29.11.2026.
     </p>
+
+    <section class="karte">
+      <p class="karte-text">Mit dieser Datenschutzerklärung informiert die DropChat FlexKapG Nutzerinnen und Nutzer sowie Besucherinnen und Besucher gemäß Art. 13 und 14 der Datenschutz-Grundverordnung (DSGVO), dem österreichischen Datenschutzgesetz (DSG) sowie § 165 Abs. 3 TKG 2021 transparent über Art, Umfang, Zwecke und Rechtsgrundlagen der Verarbeitung personenbezogener Daten bei der Nutzung der mobilen Applikation DropChat sowie des zugehörigen Webportals unter <a href="https://getdrop.chat">https://getdrop.chat</a>. Aus Gründen der besseren Lesbarkeit wird im nachfolgenden Text auf die gleichzeitige Verwendung männlicher, weiblicher und diverser Sprachformen verzichtet; sämtliche Personenbezeichnungen gelten gleichermaßen für alle Geschlechter.</p>
+    </section>
 
     <h2 class="abschnitt-titel">1. Rechtlicher Rahmen und Unternehmensangaben</h2>
     <section class="karte">
-      <p class="karte-text">Die mobile Applikation DropChat sowie das zugehörige Webportal unter <a href="https://getdrop.chat">https://getdrop.chat</a> werden von der DropChat FlexKapG betrieben. Gegenstand des Unternehmens ist die Bereitstellung einer kollaborativen Softwareinfrastruktur zur Dokumentation, Aufteilung und rechnerischen Verrechnung privater Auslagen unter natürlichen Personen. Die Betreiberin erbringt weder Zahlungsdienste im Sinne des Zahlungsdienstegesetzes 2018 (ZaDiG 2018) noch Bankgeschäfte im Sinne des Bankwesengesetzes (BWG) und führt keine treuhänderische Verwahrung von Geldern oder Veranlassung von Zahlungstransaktionen durch. Ebenso wenig wird ein Inkassogewerbe nach § 118 GewO betrieben.</p>
+      <p class="karte-text">Die mobile Applikation DropChat sowie das zugehörige Webportal unter <a href="https://getdrop.chat">https://getdrop.chat</a> werden von der DropChat FlexKapG betrieben. Gegenstand des Unternehmens ist die Bereitstellung einer kollaborativen Softwareinfrastruktur zur Dokumentation, Aufteilung und rechnerischen Verrechnung privater Auslagen unter natürlichen Personen. Die Betreiberin erbringt weder Zahlungsdienste im Sinne des Zahlungsdienstegesetzes 2018 (ZaDiG 2018) noch Bankgeschäfte im Sinne des Bankwesengesetzes (BWG) und führt keine treuhänderische Verwahrung von Geldern oder Veranlassung von Zahlungstransaktionen (Zahlungsauslösedienste) durch. Ebenso wenig wird ein Inkassogewerbe nach § 118 GewO betrieben.</p>
       <div class="karte-text">
-        <p>Verantwortliche Stelle für die Verarbeitungen personenbezogener Daten im Sinne des Art. 4 Nr. 7 der Verordnung (EU) 2016/679 (Datenschutz-Grundverordnung, nachfolgend DSGVO) sowie des österreichischen Datenschutzgesetzes (DSG) ist die:</p>
+        <p>Verantwortliche Stelle im Sinne des Art. 4 Nr. 7 DSGVO sowie des DSG:</p>
         <p class="karte-anschrift">
           <strong>DropChat FlexKapG</strong><br />
           Kaasgrabengasse 75/3, 1190 Wien, Österreich<br />
           Firmenbuchnummer: FN 687084v<br />
           Firmenbuchgericht: Handelsgericht Wien<br />
-          Zuständige Gewerbebehörde: Magistratisches Bezirksamt für den 18./19. Bezirk<br />
-          Mitgliedschaft: Wirtschaftskammer Wien, Fachgruppe UBIT<br />
           E-Mail-Kontakt: <a href="mailto:info@getdrop.chat">info@getdrop.chat</a>
         </p>
       </div>
@@ -49,10 +51,10 @@
 
     <h2 class="abschnitt-titel">2. Systemarchitektur, Datenfluss und technische Sicherheitsmaßnahmen</h2>
     <section class="karte">
-      <p class="karte-text">Die Bereitstellung der App DropChat und der Website stützt sich auf eine verteilte Cloud-Infrastruktur, die nach den Prinzipien des Privacy by Design und Privacy by Default gemäß Art. 25 DSGVO konzipiert ist. Die technische Gesamtarchitektur erfordert für ihren Betrieb das koordinierte Zusammenspiel spezialisierter Infrastrukturkomponenten, die vom Primärdatenspeicher über Schnittstellen für Kontoinformationen bis hin zu externen Sprachmodellen reichen.</p>
-      <p class="karte-text">Im Rahmen der Systemarchitektur kommuniziert die auf dem Endgerät ausgeführte Applikation direkt mit ausgewählten Drittsystemen: Das Bank-Login erfolgt isoliert über die Schnittstelle der finAPI GmbH, Fehlerprotokolle werden an Sentry (Functional Software, Inc.) übertragen, und Händlerlogos werden clientseitig über Google LLC geladen. Der zentrale Datenbestand, die Benutzerverwaltung und die Anwendungslogik werden über die Backend-Infrastruktur von Supabase bereitgestellt. Von dort aus erfolgt das automatisierte Routing spezifischer Datenfragmente an nachgelagerte Dienste: Segmentierte Transaktionsdaten werden über eine Schnittstelle an Anthropic, PBC übermittelt, Push-Mitteilungen über Expo sowie Apple bzw. Google ausgeliefert, Systemnachrichten über Zoho Mail versendet und SMS-Verifizierungscodes über Twilio Inc. zugestellt.</p>
-      <p class="karte-text">Die Sicherung der verarbeiteten Datenbestände erfolgt auf Basis adäquater technischer und organisatorischer Maßnahmen nach Art. 32 DSGVO: Sämtliche Kommunikationsprozesse zwischen dem Endgerät der Nutzer und den Cloud-Endpunkten werden über TLS 1.2 und TLS 1.3 verschlüsselt. Datenbankbestände sowie automatisierte System-Snapshots bei Supabase unterliegen einer lückenlosen hardware- oder softwaregestützten AES-256-Verschlüsselung im Ruhezustand (At-Rest).</p>
-      <p class="karte-text">Auf Ebene des Dateispeichers implementiert das System eine strikte Segregation zwischen öffentlichen und privaten Datenbereichen. Während Nutzerprofilbilder in einem öffentlichen Speichersegment verwahrt werden, um eine latenzfreie Anzeige in Feeds und Gruppenchats zu gewährleisten, lagern Transaktionsbelege und Fotos privater Ausgaben („Drops“) in einem isolierten, privaten Speicherbereich. Der Zugriff auf private Bilddokumente wird softwareseitig über zeitlich eng begrenzte, kryptografisch signierte Internetadressen (signierte URLs) gesteuert und ausschließlich authentifizierten Nutzern mit einer verifizierten Chat- oder Gruppenberechtigung gewährt. Passwörter werden niemals in lesbarer Form, sondern ausschließlich als kryptografische Hashes über das Authentifizierungsmodul von Supabase gespeichert.</p>
+      <p class="karte-text">Die Bereitstellung der App DropChat und der Website stützt sich auf eine verteilte Cloud-Infrastruktur, die nach den Prinzipien des Privacy by Design und Privacy by Default gemäß Art. 25 DSGVO konzipiert ist. Die technische Gesamtarchitektur erfordert für ihren Betrieb das koordinierte Zusammenspiel spezialisierter Infrastrukturkomponenten, die vom Primärdatenspeicher über Schnittstellen für Kontoinformationen bis hin zu Benachrichtigungs- und Kategorisierungsdiensten reichen.</p>
+      <p class="karte-text">Im Rahmen der Systemarchitektur kommuniziert die auf dem Endgerät ausgeführte Applikation direkt mit ausgewählten Drittsystemen: Das Bank-Login erfolgt isoliert über das Web-Formular der finAPI GmbH, während Händlerlogos (icon_url) anhand gespeicherter Händlerdomains clientseitig über den Favicon-Dienst von Google LLC nachgeladen werden können. Der zentrale Datenbestand, die Benutzerverwaltung (einschließlich temporärer anonymer Suchsitzungen), der Dateispeicher sowie die Anwendungslogik werden über die Backend-Infrastruktur von Supabase bereitgestellt. Von dort aus erfolgt das automatisierte Routing spezifischer Datenfragmente an nachgelagerte Dienste: SMS-Verifizierungscodes werden über Twilio Inc. zugestellt, Push-Mitteilungen über Expo sowie Apple (und künftig Google) ausgeliefert, und für die automatisierte Händlererkennung (merchantKi) können segmentierte Transaktionsmerkmale an Anthropic, PBC übermittelt werden. Externe Forderungs-Links für Personen ohne App werden über eine serverseitige Edge Function unter <a href="https://getdrop.chat/forderung">https://getdrop.chat/forderung</a> bereitgestellt.</p>
+      <p class="karte-text">Die Sicherung der verarbeiteten Datenbestände erfolgt auf Basis adäquater technischer und organisatorischer Maßnahmen nach Art. 32 DSGVO: Sämtliche Kommunikationsprozesse zwischen dem Endgerät der Nutzer und den Cloud-Endpunkten werden über TLS 1.2 und TLS 1.3 verschlüsselt. Datenbankbestände sowie automatisierte System-Snapshots bei Supabase unterliegen einer lückenlosen AES-256-Verschlüsselung im Ruhezustand (At-Rest). Der Datenzugriff innerhalb der Datenbank ist durchgängig mittels Row-Level Security (RLS) und gekapselter Datenbankfunktionen abgesichert; Telefonnummern von Kontakten werden bereits auf dem Endgerät mittels SHA-256 gehasht und auf dem Server zusätzlich mit einem geheimen Schlüssel aus dem Vault gesichert.</p>
+      <p class="karte-text">Auf Ebene des Dateispeichers implementiert das System ausschließlich einen privaten Speicherbereich (bilder) für Profil- und Hintergrundbilder von Nutzern und Chatgruppen (JPEG, maximal 2 MB). Es bestehen weder öffentliche Profil-Buckets noch Speicherfunktionen für Chat-Bilder oder private Ausgabenbelege. Der Zugriff auf gespeicherte Profil- und Gruppenbilder erfolgt ausschließlich über auf 7 Tage befristete, kryptografisch signierte Internetadressen (signierte URLs) und wird nur angemeldeten Nutzern ohne gegenseitige Blockierung beziehungsweise bei Gruppenbildern ausschließlich Mitgliedern des jeweiligen Gruppenchats gewährt. Anonyme Suchsitzungen haben keinen Zugriff auf Bilddaten. Passwörter werden niemals in lesbarer Form, sondern ausschließlich als kryptografische Hashes über das Authentifizierungsmodul von Supabase gespeichert.</p>
     </section>
 
     <h2 class="abschnitt-titel">3. Datenverarbeitungsprozesse und Rechtsgrundlagen</h2>
@@ -62,9 +64,9 @@
         <h3 class="bereich-titel">Webserver-Logfiles</h3>
         <dl class="bereich">
           <dt>Verarbeitete Daten</dt>
-          <dd>IP-Adresse des Endgeräts, Datum und Uhrzeit des Abrufs, aufgerufene URL und Dateiname, Browsertyp, Betriebssystem, HTTP-Statuscode.</dd>
+          <dd>IP-Adresse des Endgeräts, Datum und Uhrzeit des Abrufs, aufgerufene URL und Dateiname, Browsertyp, Betriebssystem und HTTP-Statuscode.</dd>
           <dt>Zweck</dt>
-          <dd>Bereitstellung der Website <a href="https://getdrop.chat">https://getdrop.chat</a>, Sicherstellung des störungsfreien Betriebs, Fehlerbehebung und Schutz vor Cyberangriffen.</dd>
+          <dd>Bereitstellung der Website <a href="https://getdrop.chat">https://getdrop.chat</a> (einschließlich der Seite für externe Forderungs-Links), Sicherstellung des störungsfreien Betriebs, Fehlerbehebung und Schutz vor Cyberangriffen.</dd>
           <dt>Rechtsgrundlage</dt>
           <dd>Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der IT-Sicherheit und Systemintegrität).</dd>
           <dt>Empfänger</dt>
@@ -75,61 +77,48 @@
         <h3 class="bereich-titel">Interne Identifikatoren</h3>
         <dl class="bereich">
           <dt>Verarbeitete Daten</dt>
-          <dd>Systemweit eindeutig generierte Kennungen für Personen und Benutzerkonten.</dd>
+          <dd>Systemweit eindeutig generierte Kennungen (UUID) für Personen, Benutzerkonten, Chats, Forderungen und Nachrichten.</dd>
           <dt>Zweck</dt>
-          <dd>Zuordnung aller Datensätze, Rechte, Mitgliedschaften und Verrechnungsoperationen.</dd>
+          <dd>Zuordnung aller Datensätze, Zugriffsrechte, Chat-Mitgliedschaften und Verrechnungsoperationen.</dd>
           <dt>Rechtsgrundlage</dt>
           <dd>Art. 6 Abs. 1 lit. b DSGVO (Erfüllung des Nutzungsvertrags).</dd>
           <dt>Empfänger</dt>
-          <dd>Supabase; in pseudonymisierter Form Functional Software, Inc. (Sentry).</dd>
+          <dd>Supabase.</dd>
         </dl>
       </div>
       <div class="karte-text">
         <h3 class="bereich-titel">Konto- und Profildaten</h3>
         <dl class="bereich">
           <dt>Verarbeitete Daten</dt>
-          <dd>Anzeigename, frei wählbarer Benutzername, QR-Freundescode, Profilbild, Avatarfarbe, Ländereinstellung, Spracheinstellung.</dd>
+          <dd>Aus dem Bankkonto abgeleiteter Kontoinhabername (kontoinhaber, der zugleich als Anzeigename dient), automatisch generierter Benutzername (€username), Profilbild, Hintergrundbild, Avatarfarbe, Einstellung zur Sichtbarkeit in der Suchfunktion (suche_sichtbar), fest eingestellte Sprache (Deutsch) sowie der Registrierungsfortschritt (account_erstellt, abgeschlossen).</dd>
           <dt>Zweck</dt>
-          <dd>Benutzerregistrierung, Bereitstellung der Profilfunktionen, Kontaktsuche und Lokalisierung der Darstellung.</dd>
+          <dd>Benutzerregistrierung (einschließlich verpflichtender Bankanbindung), Bereitstellung der Profilfunktionen, Auffindbarkeit in der Kontaktsuche sowie Darstellung in Einzel- und Gruppenchats.</dd>
           <dt>Rechtsgrundlage</dt>
           <dd>Art. 6 Abs. 1 lit. b DSGVO (Vertragserfüllung).</dd>
           <dt>Empfänger</dt>
-          <dd>Supabase; im Rahmen von Benachrichtigungen auch Push-Zustelldienste (Expo, Apple, Google).</dd>
+          <dd>Supabase; angemeldete, nicht blockierte Nutzer (vorbehaltlich der Sichtbarkeitseinstellung); im Rahmen von Benachrichtigungen auch Push-Zustelldienste (Expo, Apple).</dd>
         </dl>
       </div>
       <div class="karte-text">
-        <h3 class="bereich-titel">Authentifizierungsdaten</h3>
+        <h3 class="bereich-titel">Authentifizierungsdaten und anonyme Suchsitzungen</h3>
         <dl class="bereich">
           <dt>Verarbeitete Daten</dt>
-          <dd>Telefonnummer, E-Mail-Adresse, kryptografischer Passwort-Hash, Einweg-Hashwert der Mobilfunknummer (SHA-256), Status der Zwei-Faktor-Authentifizierung.</dd>
+          <dd>Mobilfunknummer (aus den Vorwahlbereichen Österreich +43, Deutschland +49, Schweiz +41 und Italien +39), kryptografischer Passwort-Hash, zusätzlich verschlüsselter Einweg-Hashwert der Mobilfunknummer (SHA-256 mit Vault-Schlüssel) sowie bei Nutzung der Personensuche vor Registrierung eine temporäre anonyme Sitzungskennung (is_anonymous).</dd>
           <dt>Zweck</dt>
-          <dd>Sichere Authentifizierung beim Login, Versand von Einmal-Sicherheitscodes (OTP), Zurücksetzen des Zugangskennworts.</dd>
+          <dd>Sichere Authentifizierung beim Login, Versand von Einmal-Sicherheitscodes (OTP) per SMS bei Registrierung und Passwort-Zurücksetzung, Prüfung auf bestehende Konten sowie Ermöglichung einer stark eingeschränkten €username- und Nummernsuche im ausgeloggten Zustand innerhalb der Forderungserstellung.</dd>
           <dt>Rechtsgrundlage</dt>
-          <dd>Art. 6 Abs. 1 lit. b DSGVO (Vertragserfüllung) sowie Art. 6 Abs. 1 lit. f DSGVO (Sicherheit der Kontozugänge).</dd>
+          <dd>Art. 6 Abs. 1 lit. b DSGVO (Vertragserfüllung bzw. vorvertragliche Maßnahmen auf Anfrage des Nutzers) sowie Art. 6 Abs. 1 lit. f DSGVO (Sicherheit der Kontozugänge und Missbrauchsschutz).</dd>
           <dt>Empfänger</dt>
-          <dd>Supabase (Authentifizierungsmodul), Zoho Mail, Twilio Inc. (SMS-Gateway).</dd>
-        </dl>
-      </div>
-      <div class="karte-text">
-        <h3 class="bereich-titel">Hochschul-Zugehörigkeit</h3>
-        <dl class="bereich">
-          <dt>Verarbeitete Daten</dt>
-          <dd>Hochschulkennung, offizielle Campus-E-Mail-Adresse, Prüfcode-Hash, Zeitstempel der Bestätigung.</dd>
-          <dt>Zweck</dt>
-          <dd>Verifikation des Studierendenstatus und Generierung aggregierter Hochschul-Auswertungen.</dd>
-          <dt>Rechtsgrundlage</dt>
-          <dd>Art. 6 Abs. 1 lit. b DSGVO (Vertragserfüllung).</dd>
-          <dt>Empfänger</dt>
-          <dd>Supabase, Zoho Mail (Zustellung des Verifizierungscodes).</dd>
+          <dd>Supabase (Authentifizierungsmodul), Twilio Inc. (SMS-Gateway).</dd>
         </dl>
       </div>
       <div class="karte-text">
         <h3 class="bereich-titel">Bankverbindungs-Metadaten</h3>
         <dl class="bereich">
           <dt>Verarbeitete Daten</dt>
-          <dd>Technische finAPI-Benutzerkennung, Bankleitzahl/BIC, Kontotyp, maskierte IBAN, Saldo, Ablaufdatum der Abruferlaubnis.</dd>
+          <dd>Technische finAPI-Benutzerkennung, Bank-ID, Bankname, Bankleitzahl/BIC, Kontotyp, Kontoinhaber, IBAN (in der Übersicht maskiert, für Forderungsabwicklungen hinterlegt), Zahlungsfähigkeitsmerkmale (kann_zahlen, kann_echtzeit), Saldo, Verbindungsstatus (aktiv, abgelaufen, getrennt) und Ablaufdatum der Abruferlaubnis.</dd>
           <dt>Zweck</dt>
-          <dd>Verwaltung der Kontobindung nach PSD2, Kontostandsverlauf, Erinnerung an die Erneuerung der Zugriffserlaubnis.</dd>
+          <dd>Verwaltung der Kontobindung nach PSD2, Darstellung des Kontostandsverlaufs, Benachrichtigung bei abgelaufener Zugriffserlaubnis sowie Bereitstellung der Empfängerdaten bei Forderungen.</dd>
           <dt>Rechtsgrundlage</dt>
           <dd>Art. 6 Abs. 1 lit. b DSGVO (Vertragserfüllung).</dd>
           <dt>Empfänger</dt>
@@ -140,33 +129,33 @@
         <h3 class="bereich-titel">Umsatz- und Buchungsdaten</h3>
         <dl class="bereich">
           <dt>Verarbeitete Daten</dt>
-          <dd>Buchungsbetrag, Zeitstempel, Buchungsstatus, Name der Gegenpartei, IBAN der Gegenpartei, Kontostand nach Buchung, Ausgabengrößenklasse.</dd>
+          <dd>Buchungsbetrag, Buchungstext, Verwendungszweck, Ende-zu-Ende-Referenz (end_to_end_id), Zeitstempel, Buchungsstatus (vorgemerkt/gebucht), Name der Gegenpartei, IBAN der Gegenpartei, Kontostand nach Buchung (kontostand_danach) sowie zugeordnete Ausgabenkategorie (12 feste Kategorien).</dd>
           <dt>Zweck</dt>
-          <dd>Import und Verwaltung von Ausgaben („Drops“), Ausgabensplitting in Gruppen, Verrechnung von Verbindlichkeiten.</dd>
+          <dd>Import, grafische Aufbereitung (Kontoverlauf, Statistiken, Abos) und Verwaltung von Ausgaben („Drops“), manuelle Kategorieänderung, Ausgabensplitting in Forderungen sowie Prüfung eingegangener Rückzahlungen.</dd>
           <dt>Rechtsgrundlage</dt>
           <dd>Art. 6 Abs. 1 lit. b DSGVO (Vertragserfüllung).</dd>
           <dt>Empfänger</dt>
-          <dd>finAPI GmbH, Supabase; berechtigte Gruppen- und Chatmitglieder.</dd>
+          <dd>finAPI GmbH, Supabase; bei Nutzung eines Drops in einer Forderung werden Händlername und Buchungsdatum an die jeweiligen Schuldner übermittelt.</dd>
         </dl>
       </div>
       <div class="karte-text">
         <h3 class="bereich-titel">Kategorisierung und Händlererkennung</h3>
         <dl class="bereich">
           <dt>Verarbeitete Daten</dt>
-          <dd>Bereinigter Verwendungszweck, Gegenparteiname, Indikatoren für das Vorhandensein einer IBAN bzw. Gläubiger-Identifikationsnummer.</dd>
+          <dd>Bereinigter Verwendungszweck, Gegenparteiname sowie Indikatoren für das Vorliegen einer IBAN bzw. Gläubiger-Identifikationsnummer.</dd>
           <dt>Zweck</dt>
-          <dd>Automatisierte Ermittlung von Firmennamen und Zuweisung passender Ausgabenkategorien.</dd>
+          <dd>Automatisierte Ermittlung von Händlernamen (merchant), Zuweisung von Händlerdomains und passende Ausgabenkategorisierung.</dd>
           <dt>Rechtsgrundlage</dt>
-          <dd>Art. 6 Abs. 1 lit. b DSGVO (Vertragserfüllung) sowie Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an strukturierter Belegerfassung).</dd>
+          <dd>Art. 6 Abs. 1 lit. b DSGVO (Vertragserfüllung) sowie Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an strukturierter Ausgabenaufbereitung).</dd>
           <dt>Empfänger</dt>
-          <dd>Anthropic, PBC (Claude API).</dd>
+          <dd>Supabase; im Rahmen des Moduls merchantKi gegebenenfalls Anthropic, PBC (Claude API).</dd>
         </dl>
       </div>
       <div class="karte-text">
         <h3 class="bereich-titel">Händler-Grafiken</h3>
         <dl class="bereich">
           <dt>Verarbeitete Daten</dt>
-          <dd>Extrahierte Internetdomain des Händlers, IP-Adresse des anfragenden Mobilgeräts, Browser-Informationen.</dd>
+          <dd>Extrahierte Internetdomain des Händlers (domain, icon_url), IP-Adresse des anfragenden Mobilgeräts und Browser-Informationen.</dd>
           <dt>Zweck</dt>
           <dd>Grafische Aufbereitung der Ausgabenlisten mit Symbolen und Firmenlogos.</dd>
           <dt>Rechtsgrundlage</dt>
@@ -176,38 +165,38 @@
         </dl>
       </div>
       <div class="karte-text">
-        <h3 class="bereich-titel">Chat- und Kollaborationsdaten</h3>
+        <h3 class="bereich-titel">Chat-, Gruppen- und Einladungsdaten</h3>
         <dl class="bereich">
           <dt>Verarbeitete Daten</dt>
-          <dd>Chat-Identifikatoren, Teilnehmermetadaten, Nachrichtentexte, Lesebestätigungen, Systemereignisse.</dd>
+          <dd>Chat-Identifikatoren, Gruppenname und -bild, Teilnehmermetadaten (Status aktiv, ausstehend, geloescht), individuelle Kontaktnamen des Nutzers für Freunde (friendship.name), Textnachrichten (1 bis 4.000 Zeichen), Systemnachrichten (z. B. Chat-Anfrage, Umbenennung, Bestreiten oder Löschen einer Forderung), Lesebestätigungen, Sperrvermerke (Blockierungen), Missbrauchsmeldungen (meldung) sowie Einladungsprotokolle (einladung_gesendet).</dd>
           <dt>Zweck</dt>
-          <dd>Bereitstellung von Gruppen- und Einzelchats, Abstimmung von Rechnungen.</dd>
+          <dd>Bereitstellung von Einzel- und Gruppenchats (inklusive Anfragen- und Archivfunktion), Verwaltung von Freundschafts- und Blockierlisten, Missbrauchsbearbeitung sowie Auslösung von Einladungen über das Teilen-Fenster des Betriebssystems.</dd>
           <dt>Rechtsgrundlage</dt>
-          <dd>Art. 6 Abs. 1 lit. b DSGVO (Vertragserfüllung).</dd>
+          <dd>Art. 6 Abs. 1 lit. b DSGVO (Vertragserfüllung) sowie Art. 6 Abs. 1 lit. f DSGVO (Schutz vor Belästigung und Missbrauch).</dd>
           <dt>Empfänger</dt>
-          <dd>Supabase; Push-Dienste (Auszug der Nachricht).</dd>
+          <dd>Supabase, jeweilige Chat- und Gruppenmitglieder; im Rahmen von Push-Benachrichtigungen auch Push-Dienste (Expo, Apple).</dd>
         </dl>
       </div>
       <div class="karte-text">
-        <h3 class="bereich-titel">Saldoverrechnung und Rechnungsanteile</h3>
+        <h3 class="bereich-titel">Forderungen, Anteile und externe Web-Links</h3>
         <dl class="bereich">
           <dt>Verarbeitete Daten</dt>
-          <dd>Geteilte Gesamtausgaben, Kostenquoten je Person, eingetragene Rückzahlungen, Saldenverrechnungsdaten, Auszahlungs-IBAN.</dd>
+          <dd>Gesamtbetrag der Forderung in Cent, individuelle Schuldneranteile in Cent, Art der Forderung (drop oder manuell), Status (aktiv, geloescht; Anteil offen, bezahlt, bestritten), Zahlungsbestätigungsart (manuell oder erkannt), beim Erstellen kopierte Bankdaten des Erstellers (empfaenger_name, empfaenger_iban), eindeutiger Zweck-Code (DC-XXXXXX), Erinnerungsmetadaten (erinnerung_stufe, erinnert_am) sowie serverseitig gehashte Token für externe Web-Links (web_link).</dd>
           <dt>Zweck</dt>
-          <dd>Mathematische Aufteilung und Ermittlung wechselseitiger Forderungen und Verbindlichkeiten.</dd>
+          <dd>Rechnerische Aufteilung privater Auslagen, Übermittlung von Überweisungsdaten an Schuldner, Dokumentation von Bestreitungen und Zahlungseingängen sowie Anzeige individueller Forderungsanteile auf <a href="https://getdrop.chat/forderung">https://getdrop.chat/forderung</a> für Beteiligte ohne App.</dd>
           <dt>Rechtsgrundlage</dt>
-          <dd>Art. 6 Abs. 1 lit. b DSGVO (Vertragserfüllung).</dd>
+          <dd>Art. 6 Abs. 1 lit. b DSGVO (Vertragserfüllung) sowie Art. 6 Abs. 1 lit. f DSGVO (Information nicht registrierter Schuldner zur Begleichung offener Auslagen).</dd>
           <dt>Empfänger</dt>
-          <dd>Supabase; jeweilige Verrechnungspartner.</dd>
+          <dd>Supabase, jeweilige Chatpartner; bei Beteiligten ohne App erfolgt der Abruf über den geteilten Token-Link durch den jeweiligen Empfänger.</dd>
         </dl>
       </div>
       <div class="karte-text">
-        <h3 class="bereich-titel">Transaktionsabgleich für Rückzahlungen</h3>
+        <h3 class="bereich-titel">Automatisierter Transaktionsabgleich für Rückzahlungen</h3>
         <dl class="bereich">
           <dt>Verarbeitete Daten</dt>
-          <dd>Betrag, Absendername und IBAN eingegangener Banküberweisungen.</dd>
+          <dd>Betrag und Verwendungszweck (Prüfung auf den eindeutigen Zweck-Code DC-XXXXXX) eingegangener Banküberweisungen (eingang) auf dem Konto des Forderungserstellers.</dd>
           <dt>Zweck</dt>
-          <dd>Automatisierter Abgleich zur Feststellung und Quittierung beglichener Privatschulden.</dd>
+          <dd>Automatisierter Abgleich im Rahmen des Bank-Imports zur Feststellung und Quittierung beglichener Forderungsanteile (ohne Raten anhand von Absendernamen oder Beträgen allein).</dd>
           <dt>Rechtsgrundlage</dt>
           <dd>Art. 6 Abs. 1 lit. b DSGVO (Vertragserfüllung).</dd>
           <dt>Empfänger</dt>
@@ -215,141 +204,84 @@
         </dl>
       </div>
       <div class="karte-text">
-        <h3 class="bereich-titel">Interaktions- und Feeddaten</h3>
+        <h3 class="bereich-titel">Push-Benachrichtigungen und Zahlungserinnerungen</h3>
         <dl class="bereich">
           <dt>Verarbeitete Daten</dt>
-          <dd>Freundschaftsverknüpfungen, Sperrvermerke, Emoji-Reaktionen, Lesestatus und Beitragsreichweiten.</dd>
+          <dd>Push-Gerätetoken (push_token), Plattformtyp, Benachrichtigungspräferenz (notification_settings), Absender- bzw. Chatname aus Sicht des Empfängers, gekürzter Nachrichtenauszug (maximal 150 Zeichen), Forderungsbetrag, Händlername (bei Drop-Forderungen), Gesamtzahl ungelesener Nachrichten (App-Badge) sowie Vorname des Gläubigers im Genitiv bei automatischen Zahlungserinnerungen.</dd>
           <dt>Zweck</dt>
-          <dd>Bereitstellung des gemeinsamen Aktivitäts-Feeds und sozialer Feedback-Möglichkeiten.</dd>
+          <dd>Echtzeit-Information über neue Chat-Nachrichten, Anfragen, Forderungen, Statusänderungen und ablaufende Bankzugänge sowie zeitgesteuerte Zahlungserinnerungen nach 1, 4 und 7 Tagen (jeweils zwischen 10:00 und 20:00 Uhr Wiener Zeit).</dd>
           <dt>Rechtsgrundlage</dt>
-          <dd>Art. 6 Abs. 1 lit. b DSGVO (Vertragserfüllung).</dd>
+          <dd>Art. 6 Abs. 1 lit. b DSGVO (Vertragserfüllung) bzw. Art. 6 Abs. 1 lit. a DSGVO in Verbindung mit § 165 Abs. 3 TKG 2021 (Betriebssystem-Einwilligung für Push-Mitteilungen).</dd>
           <dt>Empfänger</dt>
-          <dd>Supabase; durch den Nutzer berechtigte Kontakte.</dd>
+          <dd>Supabase, 650 Industries, Inc. (Expo), Apple Inc. (APNs; für Android künftig Google LLC über FCM).</dd>
         </dl>
       </div>
       <div class="karte-text">
-        <h3 class="bereich-titel">Telemetrie und Onboarding</h3>
+        <h3 class="bereich-titel">Support-Anfragen</h3>
         <dl class="bereich">
           <dt>Verarbeitete Daten</dt>
-          <dd>Aufgerufene App-Ansichten, Verweildauern, Abbruchschritte im Onboarding, Interaktionsschritte bei der Bankanbindung, Teilen-Ereignisse.</dd>
+          <dd>Art der Anfrage (Hilfe, Problem melden, Feedback senden), verpflichtend angegebene E-Mail-Adresse, Nachrichtentext, Zeitstempel sowie – sofern angemeldet – die interne person_id.</dd>
           <dt>Zweck</dt>
-          <dd>Erkennung von Bedienproblemen, Optimierung der App-Performance und Feststellung der letzten Nutzung für die Aktivitätsprüfung der Bankverbindung (Abschnitt 6).</dd>
+          <dd>Bearbeitung und Beantwortung von Hilfs-, Problem- und Feedback-Anfragen (auch im ausgeloggten Zustand) sowie Missbrauchsprävention mittels stündlicher Sendelimits.</dd>
           <dt>Rechtsgrundlage</dt>
-          <dd>Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an Stabilität und Benutzerfreundlichkeit).</dd>
+          <dd>Art. 6 Abs. 1 lit. b DSGVO (Vertragserfüllung bzw. vorvertragliche Anfragen) und Art. 6 Abs. 1 lit. f DSGVO (Fehlerbehebung und Servicequalität).</dd>
           <dt>Empfänger</dt>
-          <dd>Supabase (rein proprietär verarbeitet).</dd>
+          <dd>Supabase; interne Support-Bearbeitung durch die DropChat FlexKapG.</dd>
         </dl>
       </div>
       <div class="karte-text">
-        <h3 class="bereich-titel">Aktivitätsprüfung der Bankverbindung</h3>
+        <h3 class="bereich-titel">Compliance-, Revisionsprotokolle, Systemstatus und internes Betriebs-Dashboard</h3>
         <dl class="bereich">
           <dt>Verarbeitete Daten</dt>
-          <dd>Zeitpunkt der letzten Nutzung der App, Status der Bankverbindung.</dd>
+          <dd>Dokumentierte Einwilligungen (consent_log: Typ agb_datenschutz, Version und Zeitstempel), interne Admin-Prüfprotokolle (dashboard_aktion), Systemkonfigurationsdaten (app_config zur Steuerung des Wartungsmodus) sowie aggregierte Betriebs- und Kostenkennzahlen (ohne Klartext-Nachrichten, ohne Telefonnummern und ohne IBANs).</dd>
           <dt>Zweck</dt>
-          <dd>Automatische Trennung der Bankverbindung bei Inaktivität (siehe Abschnitt 6).</dd>
-          <dt>Rechtsgrundlage</dt>
-          <dd>Art. 6 Abs. 1 lit. b DSGVO (Vertragserfüllung) i.V.m. Art. 22 Abs. 2 lit. a DSGVO.</dd>
-          <dt>Empfänger</dt>
-          <dd>Supabase, finAPI GmbH (Löschung der Bankverbindung).</dd>
-        </dl>
-      </div>
-      <div class="karte-text">
-        <h3 class="bereich-titel">Systemstabilität und Fehlerberichte</h3>
-        <dl class="bereich">
-          <dt>Verarbeitete Daten</dt>
-          <dd>Pseudonyme Personen-Kennung, Gerätemodell, Betriebssystem, App-Version, Fehlermeldung, maskierte IP-Adresse.</dd>
-          <dt>Zweck</dt>
-          <dd>Schnelle Behebung von Softwarefehlern und Gewährleistung der Systemstabilität.</dd>
-          <dt>Rechtsgrundlage</dt>
-          <dd>Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an Stabilität und IT-Sicherheit).</dd>
-          <dt>Empfänger</dt>
-          <dd>Functional Software, Inc. (Sentry).</dd>
-        </dl>
-      </div>
-      <div class="karte-text">
-        <h3 class="bereich-titel">Compliance- und Revisionsprotokolle</h3>
-        <dl class="bereich">
-          <dt>Verarbeitete Daten</dt>
-          <dd>Dokumentierte Einwilligungen (Typ, Version und Zeitstempel), Support-Meldungen, Systemprüfprotokolle (Audit-Logs).</dd>
-          <dt>Zweck</dt>
-          <dd>Nachweis der datenschutzrechtlichen Compliance, Beantwortung von Nutzeranfragen, IT-Revisionssicherheit.</dd>
+          <dd>Nachweis der datenschutzrechtlichen Compliance, IT-Revisionssicherheit, Fehlervermeidung, Steuerung der Systemverfügbarkeit sowie wirtschaftliche Kapazitäts- und Kostensteuerung (finAPI-Nutzerabrechnung).</dd>
           <dt>Rechtsgrundlage</dt>
           <dd>Art. 6 Abs. 1 lit. c DSGVO (Erfüllung rechtlicher Dokumentationspflichten) sowie Art. 6 Abs. 1 lit. f DSGVO.</dd>
           <dt>Empfänger</dt>
-          <dd>Supabase.</dd>
+          <dd>Supabase (Zugriff ausschließlich für autorisierte Administratoren; app_config lesend für die App).</dd>
         </dl>
       </div>
-      <p class="karte-text">Die Erfassung von Stammdaten wie Telefonnummer, Anzeigename und Anmeldekennungen ist zur Bereitstellung des Dienstes unabdingbar. Eine Verweigerung dieser Daten schließt den Abschluss eines Nutzungsvertrages und die Kontoführung aus. Demgegenüber stehen freiwillig hinterlegte Parameter wie Profilfotos oder Campus-Zugehörigkeiten, deren Wegfall lediglich die Inanspruchnahme der jeweiligen Zusatzfunktion verhindert.</p>
+      <p class="karte-text">Die Erfassung von Stammdaten wie Mobilfunknummer, Passwort, Bankverbindung (Kontoinhaber, IBAN) und Einwilligungsnachweis ist zur Bereitstellung des Dienstes unabdingbar. Eine Verweigerung dieser Daten schließt den Abschluss eines Nutzungsvertrages und die vollständige Kontoführung aus. Demgegenüber stehen freiwillig hinterlegte Daten wie Profil- und Hintergrundbilder, Support-Eingaben oder die Aktivierung von Kontakten und Push-Mitteilungen, deren Wegfall lediglich die Inanspruchnahme der jeweiligen Zusatzfunktion verhindert.</p>
     </section>
 
     <h2 class="abschnitt-titel">4. Spezifische Funktions- und Datenverarbeitungsmodalitäten</h2>
     <section class="karte">
-      <h3 class="karte-text karte-unter">4.1 Bereitstellung der Website (getdrop.chat), Server-Logfiles und Cookies</h3>
-      <div class="karte-text">
-        <p>Beim Aufruf unserer Website <a href="https://getdrop.chat">https://getdrop.chat</a> verarbeitet der eingesetzte Webserver automatisiert technische Zugriffsdaten in sogenannten Server-Logfiles. Hierzu gehören:</p>
-        <ul class="karte-liste">
-          <li>Die IP-Adresse des anfragenden Endgeräts</li>
-          <li>Datum und Uhrzeit des Zugriffs</li>
-          <li>Die aufgerufene Seite bzw. URL und Dateiname</li>
-          <li>Die übertragene Datenmenge und der HTTP-Statuscode</li>
-          <li>Der verwendete Browser nebst Softwareversion sowie das Betriebssystem des Endgeräts</li>
-          <li>Die zuvor besuchte Internetseite (Referrer-URL)</li>
-        </ul>
-      </div>
-      <p class="karte-text">Die Verarbeitung dieser Daten erfolgt auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse besteht in der technisch fehlerfreien Bereitstellung der Website, der Optimierung der Systemstabilität sowie der Erkennung und Abwehr von Cyberangriffen. Die Server-Logfiles werden rollierend nach spätestens 14 Tagen gelöscht oder irreversibel anonymisiert, es sei denn, eine längere Aufbewahrung ist zur Aufklärung konkreter Angriffe oder Störfälle rechtlich geboten.</p>
-      <p class="karte-text">Unsere Website <a href="https://getdrop.chat">https://getdrop.chat</a> wird rein informativ betrieben. Wir setzen keine zustimmungspflichtigen Cookies, Tracking-Pixel oder Werbe-Analytics-Tools ein. Es findet kein websiteübergreifendes Profiling der Besucher statt.</p>
+      <h3 class="karte-text karte-unter">4.1 Bereitstellung der Website (getdrop.chat), Server-Logfiles, Cookies und Forderungs-Links</h3>
+      <p class="karte-text">Beim Aufruf unserer Website <a href="https://getdrop.chat">https://getdrop.chat</a> (einschließlich der Seite <a href="https://getdrop.chat/forderung">https://getdrop.chat/forderung</a>) verarbeitet der eingesetzte Webserver automatisiert technische Zugriffsdaten in sogenannten Server-Logfiles. Hierzu gehören die IP-Adresse des anfragenden Endgeräts, Datum und Uhrzeit des Zugriffs, die aufgerufene Seite beziehungsweise URL und Dateiname, die übertragene Datenmenge, der HTTP-Statuscode, der verwendete Browser nebst Softwareversion, das Betriebssystem des Endgeräts sowie die zuvor besuchte Internetseite (Referrer-URL). Die Verarbeitung dieser Daten erfolgt auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO zur technisch fehlerfreien Bereitstellung der Website, Optimierung der Systemstabilität sowie Abwehr von Cyberangriffen. Die Server-Logfiles werden rollierend nach spätestens 14 Tagen gelöscht oder irreversibel anonymisiert, es sei denn, eine längere Aufbewahrung ist zur Aufklärung konkreter Angriffe oder Störfälle rechtlich geboten.</p>
+      <p class="karte-text">Ruft ein Beteiligter ohne DropChat-Konto einen an ihn gesendeten Forderungs-Link (https://getdrop.chat/forderung?t=...) auf, wird der übergebene Token per GET-Abfrage an die Edge Function forderung-link übermittelt (Ratenbegrenzung auf maximal 30 Abrufe pro Minute und IP-Adresse), dort mittels SHA-256 gehasht und gegen die Tabelle web_link geprüft. Bei einem Einzellink werden ausschließlich Name des Erstellers, Name des Schuldners, Status (offen, bezahlt oder geloescht), anteiliger Betrag (bei Drop-Forderungen zudem Händler, Datum und Gesamtbetrag) sowie Empfängername, IBAN und der eindeutige Zweck-Code (DC-XXXXXX) angezeigt. Handelt es sich um einen gemeinsamen Gruppenlink für mehrere Schuldner ohne DropChat-Konto, zeigt die Seite die zugehörigen Schuldner ohne App mit Namen, offenem Betrag und Status zur eigenen Auswahl an, um anschließend den persönlichen Anteil, den Zweck-Code und die Bankdaten einzublenden. Telefonnummern oder Daten registrierter App-Nutzer unter den übrigen Beteiligten werden zu keinem Zeitpunkt übermittelt.</p>
+      <p class="karte-text">Unsere Website <a href="https://getdrop.chat">https://getdrop.chat</a> setzt keine zustimmungspflichtigen Cookies, Tracking-Pixel oder Werbe-Analytics-Tools ein. Es findet kein websiteübergreifendes Profiling der Besucher statt.</p>
       <h3 class="karte-text karte-unter">4.2 Integration von Bankkonten über PSD2-Schnittstellen</h3>
-      <p class="karte-text">Nutzern steht die Möglichkeit offen, ein bestehendes Girokonto über das PSD2-Schnittstellensystem mit DropChat zu verknüpfen. Der Abruf der Kontoinformationen wird aufsichtsrechtlich und technisch durch die finAPI GmbH, Adams-Lehmann-Straße 44, 80797 München, Deutschland, realisiert. Die finAPI GmbH agiert als von der Bundesanstalt für Finanzdienstleistungsaufsicht (BaFin) beaufsichtigter Kontoinformationsdienstleister. Hinsichtlich der Authentifizierung am Online-Banking des Nutzers sowie des technischen Abrufens der Kontoumsätze bei der zuständigen Bank fungiert die finAPI GmbH als datenschutzrechtlich eigenständiger Verantwortlicher.</p>
-      <p class="karte-text">Die Eingabe sensibler Bank-Authentifizierungsmerkmale wie Anmeldename, PIN oder Transaktionsnummern (TAN) findet ausschließlich auf den gesicherten Servern der finAPI GmbH bzw. über die Schnittstelle der Bank des Nutzers statt. Die DropChat FlexKapG erlangt zu keinem Zeitpunkt Einblick in oder Zugriff auf diese Zugangsdaten. Nach erfolgreicher Autorisierung ruft DropChat Salden, IBAN, Kontoname und Umsatzzeilen über die finAPI-Programmierschnittstelle ab.</p>
+      <p class="karte-text">Nutzern steht im Rahmen der Registrierung verpflichtend die Verknüpfung eines bestehenden Girokontos über das PSD2-Schnittstellensystem mit DropChat offen. Der Abruf der Kontoinformationen wird aufsichtsrechtlich und technisch durch die finAPI GmbH, Adams-Lehmann-Straße 44, 80797 München, Deutschland, realisiert. Die finAPI GmbH agiert als von der Bundesanstalt für Finanzdienstleistungsaufsicht (BaFin) beaufsichtigter Kontoinformationsdienstleister. Hinsichtlich der Authentifizierung am Online-Banking des Nutzers sowie des technischen Abrufens der Kontoumsätze bei der zuständigen Bank fungiert die finAPI GmbH als datenschutzrechtlich eigenständiger Verantwortlicher.</p>
+      <p class="karte-text">Die Eingabe sensibler Bank-Authentifizierungsmerkmale wie Anmeldename, PIN oder Transaktionsnummern (TAN) findet ausschließlich im isolierten Web-Formular auf den gesicherten Servern der finAPI GmbH beziehungsweise über die Schnittstelle der Bank des Nutzers statt. Die DropChat FlexKapG erlangt zu keinem Zeitpunkt Einblick in oder Zugriff auf diese Zugangsdaten. Nach erfolgreicher Autorisierung ruft DropChat Salden, IBAN, Kontoname, Kontoinhaber und Umsatzzeilen über die finAPI-Programmierschnittstelle ab. Die Aktualisierung dieser Kontodaten erfolgt aktiv durch Herunterziehen auf der Bank-Seite, still beim Öffnen oder Wiederaufnehmen der App (sofern der letzte stille Abruf mindestens 10 Minuten zurückliegt) sowie automatisiert viermal täglich im Hintergrund (bank-stand-holen), um neue Umsätze zeitnah zu importieren und Rückzahlungen über Zweck-Codes zu erkennen. Ein täglicher Hintergrundprozess (bank-waechter) prüft zudem abgelaufene PSD2-Freigaben. Trennt ein Nutzer seine Bankverbindung in den Einstellungen, unterbleiben künftige Abrufe; bereits importierte Buchungen bleiben zur Erhaltung des Verlaufs gespeichert.</p>
       <p class="karte-text">Da Bankbuchungsdaten und Verwendungszwecke im Einzelfall Informationen über weltanschauliche Überzeugungen, politische Haltungen, Gewerkschaftszugehörigkeiten oder gesundheitliche Belange beinhalten können, ist die Verarbeitung besonderer Kategorien personenbezogener Daten im Sinne des Art. 9 Abs. 1 DSGVO nicht auszuschließen. Diese Daten werden nicht zur Profilbildung dieser sensiblen Merkmale herangezogen, sondern rein als technische Bestandteile des vom Nutzer initiierten Buchungsabrufs verarbeitet. Die rechtliche Legitimation für die Verarbeitung dieser Begleitdaten stützt sich auf die Vertragserfüllung (Art. 6 Abs. 1 lit. b DSGVO) sowie auf die ausdrückliche Einwilligung des Nutzers im Rahmen der Kontoverknüpfung gemäß Art. 9 Abs. 2 lit. a DSGVO.</p>
       <h3 class="karte-text karte-unter">4.3 KI-gestützte Händler- und Konsumkategorisierung</h3>
-      <p class="karte-text">Um importierte Umsätze mit einheitlichen Bezeichnungen und Ausgabenkategorien zu versehen, greift DropChat auf das Sprachmodell Claude Haiku der Anthropic, PBC, zurück. Hierbei wird ein strenges Datenminimierungsverfahren angewandt: Transaktionen werden nicht vollständig exponiert, sondern es werden vor der Weiterleitung sämtliche Betragsangaben, Kontostände, Buchungszeitpunkte und Identifikatoren des Nutzers entfernt.</p>
-      <p class="karte-text">In Batches von maximal 25 Positionen werden ausschließlich der rohe Buchungstext (Verwendungszweck), der übermittelte Gegenparteiname, zwei Kennzeichen über das Vorliegen einer IBAN oder Gläubiger-Identifikationsnummer sowie ein Verzeichnis vorbekannter Firmennamen an die Schnittstelle von Anthropic transferiert. Die Verarbeitung erfolgt auf Basis von Art. 6 Abs. 1 lit. b DSGVO zur vertraglichen Bereitstellung der Ausgabenaufbereitung sowie auf Basis von Art. 6 Abs. 1 lit. f DSGVO zur Gewährleistung einer kohärenten Transaktionszuordnung. Die übermittelten Datensegmente werden von Anthropic nicht zur Modellschulung oder generellen Weiterentwicklung von Algorithmen herangezogen.</p>
-      <h3 class="karte-text karte-unter">4.4 Endgerätezugriffe und Berechtigungen nach § 165 Abs. 3 TKG 2021</h3>
-      <div class="karte-text">
-        <p>In Übereinstimmung mit § 165 Abs. 3 des österreichischen Telekommunikationsgesetzes 2021 (TKG 2021) und den Vorgaben der DSGVO greift die App nur nach einer isolierten, ausdrücklichen Betriebssystemzustimmung auf Speicherbereiche und Hardwareschnittstellen des Mobiltelefons zu. Berechtigungen für Kamera, Fotogalerie oder Adressbuchabgleich können jederzeit über die Systemeinstellungen des Endgeräts mit Wirkung für die Zukunft entzogen werden.</p>
-        <ul class="karte-liste">
-          <li>Der Zugriff auf die Fotomediathek ermöglicht das Auswählen von Rechnungsbelegen und Profilbildern.</li>
-          <li>Die Kameraberechtigung gestattet die Echtzeitaufnahme von Profilfotos sowie das Einlesen von Einladungs-QR-Codes.</li>
-          <li>Der Lesezugriff auf das Adressbuch dient dem Auffinden vorregistrierter Bekannter.</li>
-          <li>Die Benachrichtigungsberechtigung erlaubt den Empfang von System-Pushes über offene Salden oder Chat-Beiträge.</li>
-          <li>Die Zwischenablage wird ausschließlich bei einer aktiven Kopieraktion einer IBAN angesprochen.</li>
-          <li>Standortkoordinaten oder Tonaufnahmen über das Mikrofon werden von der App zu keinem Zeitpunkt abgefragt oder verwertet.</li>
-        </ul>
-      </div>
+      <p class="karte-text">Um importierte Umsätze mit einheitlichen Bezeichnungen und einer der 12 festen Ausgabenkategorien zu versehen, enthält der Bank-Import ein Kategorisierungsmodul (merchantKi), das auf das Sprachmodell Claude Haiku der Anthropic, PBC, zurückgreifen kann. Hierbei wird ein strenges Datenminimierungsverfahren angewandt: Transaktionen werden nicht vollständig exponiert, sondern es werden vor der Weiterleitung sämtliche Betragsangaben, Kontostände, Buchungszeitpunkte und Identifikatoren des Nutzers entfernt.</p>
+      <p class="karte-text">In Batches von maximal 25 Positionen werden ausschließlich der rohe Buchungstext (Verwendungszweck), der übermittelte Gegenparteiname, zwei Kennzeichen über das Vorliegen einer IBAN oder Gläubiger-Identifikationsnummer sowie ein Verzeichnis vorbekannter Firmennamen an die Schnittstelle übermittelt. Die Verarbeitung erfolgt auf Basis von Art. 6 Abs. 1 lit. b DSGVO zur vertraglichen Bereitstellung der Ausgabenaufbereitung sowie auf Basis von Art. 6 Abs. 1 lit. f DSGVO zur Gewährleistung einer kohärenten Transaktionszuordnung. Die übermittelten Datensegmente werden von Anthropic nicht zur Modellschulung oder generellen Weiterentwicklung von Algorithmen herangezogen.</p>
+      <h3 class="karte-text karte-unter">4.4 Endgerätezugriffe und lokale Speicherung nach § 165 Abs. 3 TKG 2021</h3>
+      <p class="karte-text">In Übereinstimmung mit § 165 Abs. 3 des österreichischen Telekommunikationsgesetzes 2021 (TKG 2021) und den Vorgaben der DSGVO greift die App nur nach einer isolierten, ausdrücklichen Betriebssystemzustimmung auf Speicherbereiche des Mobiltelefons zu. Berechtigungen für Fotomediathek, Adressbuch oder Benachrichtigungen können jederzeit über die Systemeinstellungen des Endgeräts mit Wirkung für die Zukunft entzogen werden.</p>
+      <p class="karte-text">Der Zugriff auf die Fotomediathek ermöglicht ausschließlich das Auswählen und Zuschneiden von eigenen Profil- und Hintergrundbildern sowie Gruppenbildern. Ein Zugriff auf die Kamera (oder das Einlesen von QR-Codes) sowie das Hochladen von Quittungsbelegen oder Chat-Bildern findet nicht statt. Der Lesezugriff auf das Adressbuch beim ersten Öffnen von „Chat erstellen“ (auch als iOS-Teilfreigabe für ausgewählte Kontakte) dient ausschließlich dem Auffinden bekannter Kontakte mittels lokaler Hash-Bildung. Die Benachrichtigungsberechtigung wird nach Abschluss des Onboardings (bzw. einmalig beim App-Start für bereits registrierte Konten) angefragt und erlaubt den Empfang von Push-Mitteilungen über Chats, Forderungen, Zahlungserinnerungen und den Ablauf der Bankfreigabe. Die Zwischenablage wird ausschließlich bei einer aktiven Kopieraktion von Überweisungsdaten (Empfänger, IBAN, Betrag, Zweck-Code) im Rahmen von „Begleichen“ angesprochen.</p>
+      <p class="karte-text">Zur Bereitstellung einer offline-fähigen Benutzeroberfläche sowie zur Zwischenspeicherung von Einladungsdaten nutzt die App den lokalen Gerätespeicher (expo-sqlite/localStorage) und den lokalen Bildcache. Gespeichert werden dort Anmelde-Tokens, signierte Bild-URLs (bis zum Ablauf), der Offline-Vorrat je Konto (vorrat.ts: Konto-Zustand, Chatliste, Bankdaten, die letzten 50 Nachrichten je Chat, Forderungen und Mitglieder – beim Abmelden gelöscht), der Zeitstempel des letzten stillen Bankabrufs (bank.stillerAbruf), offene finAPI-Web-Form-Zustände, unverschlüsselte Rufnummern eingeladener Schattenpersonen (einladung.nummer.&lt;person_id&gt;), Forderungslink-Tokens (link.&lt;anteil_id&gt;), Merker über geöffnete Überweisungsdaten (begleichen.&lt;anteil_id&gt;), der Hinweis zum IBAN-Teilen sowie Entwürfe ausgeloggter Forderungen (forderung.entwurf). Standortkoordinaten oder Tonaufnahmen über das Mikrofon werden von der App zu keinem Zeitpunkt abgefragt oder verwertet.</p>
     </section>
 
     <h2 class="abschnitt-titel">5. Verarbeitung von Daten nicht registrierter Dritter (Art. 14 DSGVO)</h2>
     <section class="karte">
       <p class="karte-text">Die Nutzung von Kollaborations- und Verrechnungsfunktionen berührt unvermeidlich die Sphäre von Personen, die kein aktives DropChat-Konto unterhalten. Da diese personenbezogenen Daten nicht unmittelbar bei den Betroffenen erhoben werden, erfüllt DropChat hiermit die Informationspflichten nach Art. 14 DSGVO.</p>
       <h3 class="karte-text karte-unter">5.1 Adressbuchabgleich und Kontaktsynchronisation</h3>
-      <p class="karte-text">Aktiviert ein Nutzer die Adressbuchsynchronisation, werden die im lokalen Telefonbuch hinterlegten Rufnummern über einen hardwarenahen kryptografischen SHA-256-Algorithmus auf dem Endgerät in Hash-Werte umgewandelt. Die App überträgt bis zu 2.000 Hashes pro Abgleich an das Backend, um das Vorhandensein korrespondierender Rufnummern in der Benutzerdatenbank abzugleichen.</p>
-      <p class="karte-text">Hashes von Personen, die kein Konto besitzen, werden nach dem Durchlaufen der Abfrageschleife im Arbeitsspeicher umgehend verworfen und nicht persistent abgelegt. Die Durchführung des Abgleichs basiert auf dem berechtigten Interesse (Art. 6 Abs. 1 lit. f DSGVO) der registrierten Nutzer und von DropChat an einer effizienten Kontaktaufnahme und Netzwerkbildung.</p>
-      <h3 class="karte-text karte-unter">5.2 Schattenkontakte im Verrechnungswesen</h3>
-      <p class="karte-text">Möchte ein Nutzer eine Rechnung mit einer Person aufteilen, die die App nicht installiert hat, kann er diesen Teilnehmer manuell unter Vergabe eines Kontaktnamens und einer Rufnummer anlegen. Hierdurch entsteht in der Datenbankstruktur ein gesonderter Datensatz für diesen Schattenkontakt, dessen Rufnummer gehasht vorgehalten und mit den geteilten Ausgaben, Rechnungsanteilen und Saldenbewegungen verknüpft wird.</p>
-      <p class="karte-text">Zweck dieser Erfassung ist die rechnerisch korrekte Ermittlung des Gesamtsaldos einer Ausgabengruppe (Art. 6 Abs. 1 lit. f DSGVO). Registriert sich die betroffene Person zu einem späteren Zeitpunkt selbst bei DropChat, wird dieser Schattenkontakt über den Abgleich des Telefonnummern-Hashes automatisiert mit dem neu eröffneten Benutzerkonto zusammengeführt, sodass die bestehenden Saldenhistorien nahtlos übernommen werden. Schattenkontakte unterliegen einer automatisierten Löschfrist und werden nach Ablauf vorgegebener Inaktivitätsfristen gelöscht, sofern keine Registrierung erfolgt.</p>
+      <p class="karte-text">Aktiviert ein Nutzer die Adressbuchsynchronisation, werden die im lokalen Telefonbuch hinterlegten Rufnummern (normalisiert für +43, +49, +41 und +39) über einen kryptografischen SHA-256-Algorithmus auf dem Endgerät in Hash-Werte umgewandelt. Die App überträgt bis zu 2.000 Hashes pro Abgleich an das Backend (kontakt-abgleich), um korrespondierende Rufnummern in der Benutzerdatenbank abzugleichen. Dieser Abgleich ist auf maximal 20 Vorgänge pro Tag (im Rahmen einer anonymen Suchsitzung auf maximal 3 Vorgänge pro Tag) begrenzt; die entsprechenden Tageszähler werden nach 30 Tagen automatisch gelöscht.</p>
+      <p class="karte-text">Hashes von Personen, die kein Konto besitzen, werden nach dem Durchlaufen der Abfrageschleife im Arbeitsspeicher umgehend verworfen und nicht persistent abgelegt. Die Durchführung des Abgleichs basiert auf dem berechtigten Interesse (Art. 6 Abs. 1 lit. f DSGVO) der Nutzer und von DropChat an einer effizienten Kontaktaufnahme und Netzwerkbildung. Im Falle einer anonymen Suchsitzung liefert der Abgleich bei Treffern ausschließlich den €username, niemals den bürgerlichen Namen.</p>
+      <h3 class="karte-text karte-unter">5.2 Schattenpersonen im Verrechnungswesen</h3>
+      <p class="karte-text">Möchte ein Nutzer eine Person ohne DropChat-Konto zu einem Chat hinzufügen oder an einer Forderung beteiligen, wird über deren Telefonnummer serverseitig eine sogenannte Schattenperson (schattenperson_sicherstellen) angelegt. Der Server speichert hierbei ausschließlich den mit dem Vault-Schlüssel versehenen Telefonnummern-Hash sowie die verknüpften Chat- und Forderungsanteile; die Klartext-Telefonnummer der eingeladenen Person verbleibt ausschließlich lokal auf dem Endgerät des einladenden Nutzers.</p>
+      <p class="karte-text">Zweck dieser Erfassung ist die rechnerisch korrekte Ermittlung von Forderungsanteilen sowie die Bereitstellung der zugehörigen Web-Ansicht (https://getdrop.chat/forderung?t=...) auf Grundlage berechtigter Interessen (Art. 6 Abs. 1 lit. f DSGVO). Registriert sich die betroffene Person zu einem späteren Zeitpunkt selbst bei DropChat, wird die Schattenperson über den Abgleich des Telefonnummern-Hashes automatisiert mit dem neuen Konto zusammengeführt, sodass offene Forderungen und Chats übernommen werden. Vor dem ersten Fordern wird der Ersteller einmalig darauf hingewiesen, dass der Empfänger eines Links Namen und IBAN zur Überweisung sieht.</p>
       <h3 class="karte-text karte-unter">5.3 Zahlungs-Gegenparteien aus Kontobuchungen</h3>
-      <p class="karte-text">Im Zuge des Abrufs von Transaktionen über das angebundene Bankkonto werden Namen und IBANs Dritter verarbeitet, die als Auftraggeber oder Empfänger auf dem Girokonto des Nutzers aufscheinen. Diese Parameter werden gespeichert, um dem Nutzer die Identifikation seiner Ausgabenposten zu ermöglichen sowie um über einen automatisierten Abgleich mit registrierten Chat-Partnern Rückzahlungen offener Schulden zu erkennen. Die Verarbeitung erfolgt auf Basis berechtigter Interessen (Art. 6 Abs. 1 lit. f DSGVO) zur Abwicklung privater Finanzdokumentationen.</p>
+      <p class="karte-text">Im Zuge des Abrufs von Transaktionen über das angebundene Bankkonto werden Namen und IBANs Dritter verarbeitet, die als Auftraggeber oder Empfänger auf dem Girokonto des Nutzers aufscheinen. Diese Parameter werden gespeichert, um dem Nutzer die Identifikation seiner Ausgabenposten zu ermöglichen sowie um über den automatisierten Zweck-Code-Abgleich Rückzahlungen offener Forderungen zu erkennen. Die Verarbeitung erfolgt auf Basis berechtigter Interessen (Art. 6 Abs. 1 lit. f DSGVO) zur Abwicklung privater Finanzdokumentationen.</p>
       <h3 class="karte-text karte-unter">5.4 Zentrales Verzeichnis für Händlerzuordnungen</h3>
-      <p class="karte-text">Zur Vermeidung wiederholter KI-Abfragen betreibt DropChat ein systemweites Schlüsselverzeichnis für die Händlererkennung, in dem IBANs, Gläubiger-Identifikationsnummern oder Textfragmente bekannten Firmen und Anbietern zugeordnet sind. Sofern eine Privatperson als gewerblicher Zahlungsempfänger fehlinterpretiert wird, kann deren IBAN vorübergehend in diesem Schlüsselverzeichnis erfasst werden. Die Rechtsgrundlage bildet das berechtigte Interesse an einer performanten und konsistenten Händlererkennung nach Art. 6 Abs. 1 lit. f DSGVO.</p>
+      <p class="karte-text">Zur Vermeidung wiederholter KI-Abfragen betreibt DropChat ein systemweites Schlüsselverzeichnis für die Händlererkennung (merchant und merchant_schluessel), in dem IBANs, Gläubiger-Identifikationsnummern oder Textfragmente bekannten Firmen und Anbietern zugeordnet sind. Sofern eine Privatperson als gewerblicher Zahlungsempfänger fehlinterpretiert wird, kann deren IBAN vorübergehend in diesem Schlüsselverzeichnis erfasst werden. Die Rechtsgrundlage bildet das berechtigte Interesse an einer performanten und konsistenten Händlererkennung nach Art. 6 Abs. 1 lit. f DSGVO.</p>
     </section>
 
-    <h2 class="abschnitt-titel">6. Automatisierte Entscheidung: Trennung inaktiver Bankverbindungen (Art. 22 DSGVO)</h2>
+    <h2 class="abschnitt-titel">6. Automatisierte Entscheidungsfindung und Profiling (Art. 22 DSGVO)</h2>
     <section class="karte">
-      <p class="karte-text">DropChat trennt die Verbindung zu einem Bankkonto automatisch, wenn das Benutzerkonto längere Zeit nicht genutzt wurde. Ein Abonnement oder eine sonstige Einstufung des Nutzers ist damit nicht verbunden; die übrige Nutzung der App bleibt unverändert und unentgeltlich.</p>
-      <h3 class="karte-text karte-unter">6.1 Ablauf</h3>
-      <div class="karte-text">
-        <p>Am letzten Tag jedes Kalendermonats prüft das System für jedes Benutzerkonto mit aktiver Bankverbindung, wann die App zuletzt genutzt wurde. Maßgeblich ist ausschließlich der Zeitpunkt des letzten Öffnens der App; weitere Verhaltensdaten werden dafür nicht ausgewertet.</p>
-        <ul class="karte-liste">
-          <li>Wurde die App seit mindestens 10 Tagen nicht genutzt, gilt das Benutzerkonto als inaktiv.</li>
-          <li>Bei inaktiven Benutzerkonten wird die Bankverbindung ohne menschliches Eingreifen getrennt und der zugehörige Zugang bei der finAPI GmbH gelöscht. Es werden danach keine weiteren Kontodaten abgerufen.</li>
-          <li>Bereits importierte Ausgaben, Eingänge, Chats und Salden bleiben erhalten.</li>
-        </ul>
-      </div>
-      <h3 class="karte-text karte-unter">6.2 Grund, Rechtsgrundlage und Schutzgarantien</h3>
-      <p class="karte-text">Der Abruf von Kontoinformationen über die finAPI GmbH verursacht für jedes verbundene Konto laufende Kosten je Kalendermonat. Die Trennung nicht genutzter Verbindungen ist erforderlich, um die App unentgeltlich anbieten zu können, und dient zugleich der Datenminimierung, da für inaktive Nutzer keine Kontodaten mehr abgerufen werden. Die Entscheidung ist gemäß Art. 22 Abs. 2 lit. a DSGVO für die Erfüllung des Nutzungsvertrags erforderlich.</p>
-      <p class="karte-text">Die Trennung ist jederzeit umkehrbar: Der Nutzer kann sein Bankkonto in der App mit wenigen Schritten erneut verbinden.</p>
-      <p class="karte-text">Nach Art. 22 Abs. 3 DSGVO hat der Nutzer das Recht, eine Überprüfung durch eine zuständige Person zu erwirken, den eigenen Standpunkt darzulegen und die Entscheidung anzufechten. Diese Rechte können über die Adresse <a href="mailto:info@getdrop.chat">info@getdrop.chat</a> geltend gemacht werden.</p>
+      <p class="karte-text">In der aktuellen App-Version (Stand: 29.11.2026) findet keine automatisierte Entscheidungsfindung einschließlich Profiling im Sinne des Art. 22 DSGVO statt, die gegenüber Nutzern rechtliche Wirkung entfaltet oder sie in ähnlicher Weise erheblich beeinträchtigt. Insbesondere werden weder ein monatlicher Aktivitäts-Score berechnet noch eine automatisierte Tarif- oder Abonnement-Einstufung vorgenommen. Sollte künftig ein derartiges Verfahren eingeführt werden, erfolgt zuvor eine gesonderte Information und Aktualisierung dieser Datenschutzerklärung.</p>
     </section>
 
     <h2 class="abschnitt-titel">7. Empfängerkategorien und internationale Datentransfers</h2>
@@ -359,9 +291,9 @@
         <h3 class="bereich-titel">Supabase, Inc. (Sitz: 970 Toa Payoh North, Singapur / USA)</h3>
         <dl class="bereich">
           <dt>Verarbeitete Daten</dt>
-          <dd>Gesamte Anwendungsdatenbank, Benutzerkonten und Authentifizierung, hochgeladene Quittungsbilder und Belege, technische Audit-Protokolle.</dd>
+          <dd>Gesamte Anwendungsdatenbank, Benutzerkonten und Authentifizierung (inklusive temporärer anonymer Sitzungen), private Profil- und Gruppenbilder im Bucket bilder, Support-Anfragen, technische Audit-Protokolle.</dd>
           <dt>Zweck</dt>
-          <dd>Primäre Cloud- und Backend-Infrastruktur, Datenspeicherung und Kontoverwaltung.</dd>
+          <dd>Primäre Cloud- und Backend-Infrastruktur, Datenspeicherung, Kontoverwaltung und Bereitstellung der Edge Functions.</dd>
           <dt>Transfergrundlage</dt>
           <dd>Standardvertragsklauseln (SCC) der Europäischen Kommission.</dd>
         </dl>
@@ -370,18 +302,18 @@
         <h3 class="bereich-titel">finAPI GmbH (Sitz: Adams-Lehmann-Str. 44, 80797 München, Deutschland)</h3>
         <dl class="bereich">
           <dt>Verarbeitete Daten</dt>
-          <dd>Bank-Login, Kontostände, Einzelumsätze, Kontoinhabername, IBAN.</dd>
+          <dd>Bank-Login (isoliert über Web Form), Kontostände, Einzelumsätze, Kontoinhabername, IBAN.</dd>
           <dt>Zweck</dt>
           <dd>Aufsichtsrechtlich lizenzierter Kontoinformationsdienst nach PSD2 zum Auslesen von Kontobewegungen.</dd>
           <dt>Transfergrundlage</dt>
-          <dd>Entfällt; Datenverarbeitung findet ausschließlich in zertifizierten Rechenzentren innerhalb Deutschlands statt.</dd>
+          <dd>Entfällt; Datenverarbeitung findet ausschließlich innerhalb der Europäischen Union beziehungsweise in Deutschland statt.</dd>
         </dl>
       </div>
       <div class="karte-text">
         <h3 class="bereich-titel">Anthropic, PBC (Sitz: 548 Market St, San Francisco, CA 94104, USA)</h3>
         <dl class="bereich">
           <dt>Verarbeitete Daten</dt>
-          <dd>Buchungstexte, Namen der Gegenpartei, Indikatoren für IBAN/Gläubiger-ID (keine Beträge, keine IBANs, keine Personen-IDs).</dd>
+          <dd>Buchungstexte, Namen der Gegenpartei, Indikatoren für IBAN/Gläubiger-ID (keine Beträge, keine IBANs, keine Personen-IDs), sofern das Modul merchantKi genutzt wird.</dd>
           <dt>Zweck</dt>
           <dd>KI-gestützte Erkennung von Händlernamen und automatische Zuweisung von Ausgabenkategorien.</dd>
           <dt>Transfergrundlage</dt>
@@ -392,9 +324,9 @@
         <h3 class="bereich-titel">650 Industries, Inc. (Expo) (Sitz: Palo Alto, CA, USA)</h3>
         <dl class="bereich">
           <dt>Verarbeitete Daten</dt>
-          <dd>Push-Gerätetoken, Absendername, Nachrichtenanfang (maximal 40 Zeichen), Betragsangaben bei Zahlungsaufforderungen.</dd>
+          <dd>Push-Gerätetoken (ExponentPushToken), Absender- bzw. Chatname, gekürzter Nachrichteninhalt (maximal 150 Zeichen), Betrags- und Händlerangaben bei Forderungen bzw. Zahlungserinnerungen sowie Anzahl ungelesener Nachrichten.</dd>
           <dt>Zweck</dt>
-          <dd>Technisches Routing von Push-Mitteilungen und Verteilung von App-Aktualisierungen.</dd>
+          <dd>Technisches Routing von Push-Mitteilungen (aktuell iOS; Android nach Bereitstellung eines Development Builds).</dd>
           <dt>Transfergrundlage</dt>
           <dd>EU-US Data Privacy Framework (DPF) und Standardvertragsklauseln.</dd>
         </dl>
@@ -403,33 +335,11 @@
         <h3 class="bereich-titel">Apple Inc. (Cupertino, CA, USA) / Google LLC (Mountain View, CA, USA)</h3>
         <dl class="bereich">
           <dt>Verarbeitete Daten</dt>
-          <dd>Push-Inhalte, systemspezifische Geräte-Token, IP-Adresse, Installations- und Store-Metadaten.</dd>
+          <dd>Push-Inhalte, systemspezifische Geräte-Token und IP-Adresse (APNs für iOS; FCM für Android nach Einführung von Development Builds).</dd>
           <dt>Zweck</dt>
-          <dd>Auslieferung von Push-Nachrichten an iOS- und Android-Endgeräte sowie App-Bereitstellung.</dd>
+          <dd>Auslieferung von Push-Nachrichten an Endgeräte.</dd>
           <dt>Transfergrundlage</dt>
           <dd>Zertifizierung unter dem EU-US Data Privacy Framework (DPF).</dd>
-        </dl>
-      </div>
-      <div class="karte-text">
-        <h3 class="bereich-titel">Functional Software, Inc. (Sentry) (Sitz: San Francisco, CA, USA)</h3>
-        <dl class="bereich">
-          <dt>Verarbeitete Daten</dt>
-          <dd>Pseudonyme Personen-Kennung, Gerätedaten, Betriebssystemversion, App-Version, Fehlermeldungen, maskierte IP-Adresse.</dd>
-          <dt>Zweck</dt>
-          <dd>Echtzeit-Erkennung von Softwarefehlern, Fehleranalysen und Performance-Überwachung.</dd>
-          <dt>Transfergrundlage</dt>
-          <dd>EU-US Data Privacy Framework (DPF) und Standardvertragsklauseln.</dd>
-        </dl>
-      </div>
-      <div class="karte-text">
-        <h3 class="bereich-titel">Zoho Corporation B.V. (Sitz: Beneluxlaan 4B, 3527 HT Utrecht, Niederlande)</h3>
-        <dl class="bereich">
-          <dt>Verarbeitete Daten</dt>
-          <dd>E-Mail-Adresse, Bestätigungscodes, Transaktions- und System-E-Mails.</dd>
-          <dt>Zweck</dt>
-          <dd>Zuverlässiger Versand von Anmelde-Mails, Passwort-Rücksetzungen und Hochschul-Verifizierungscodes.</dd>
-          <dt>Transfergrundlage</dt>
-          <dd>Entfällt; Datenverarbeitung findet in Rechenzentren innerhalb der Europäischen Union statt.</dd>
         </dl>
       </div>
       <div class="karte-text">
@@ -438,7 +348,7 @@
           <dt>Verarbeitete Daten</dt>
           <dd>Mobilfunknummer des Nutzers, numerischer Verifizierungscode (OTP).</dd>
           <dt>Zweck</dt>
-          <dd>Weltweiter Versand von Sicherheits- und Anmeldecodes per SMS.</dd>
+          <dd>Versand von Sicherheits- und Anmeldecodes per SMS.</dd>
           <dt>Transfergrundlage</dt>
           <dd>Zertifizierung unter dem EU-US Data Privacy Framework (DPF) sowie Standardvertragsklauseln.</dd>
         </dl>
@@ -447,36 +357,38 @@
         <h3 class="bereich-titel">Google LLC (Favicon Service) (Sitz: Mountain View, CA, USA)</h3>
         <dl class="bereich">
           <dt>Verarbeitete Daten</dt>
-          <dd>Domain des jeweiligen Händlers, IP-Adresse des Mobilgeräts, Browser-Header.</dd>
+          <dd>Domain des jeweiligen Händlers (domain, icon_url), IP-Adresse des Mobilgeräts, Browser-Header.</dd>
           <dt>Zweck</dt>
           <dd>Direktes clientseitiges Nachladen von Händlersymbolen zur grafischen Ausgabenanzeige.</dd>
           <dt>Transfergrundlage</dt>
           <dd>Zertifizierung unter dem EU-US Data Privacy Framework (DPF).</dd>
         </dl>
       </div>
-      <p class="karte-text">Sofern personenbezogene Daten in ein Drittland außerhalb des Europäischen Wirtschaftsraums übermittelt werden, für welches kein Angemessenheitsbeschluss nach Art. 45 DSGVO existiert, implementiert DropChat Standardvertragsklauseln (SCC) der Europäischen Kommission gemäß Art. 46 Abs. 2 lit. c DSGVO in Verbindung mit flankierenden organisatorischen und kryptografischen Sicherungsmaßnahmen. Für US-Unternehmen wie Twilio Inc., Anthropic, PBC, Google LLC oder Apple Inc., die unter dem EU-US Data Privacy Framework zertifiziert sind, fungiert der Angemessenheitsbeschluss der Europäischen Kommission vom 10. Juli 2023 als rechtliche Transfergrundlage.</p>
+      <p class="karte-text">Sofern personenbezogene Daten in ein Drittland außerhalb des Europäischen Wirtschaftsraums übermittelt werden, für welches kein Angemessenheitsbeschluss nach Art. 45 DSGVO existiert, implementiert DropChat Standardvertragsklauseln (SCC) der Europäischen Kommission gemäß Art. 46 Abs. 2 lit. c DSGVO in Verbindung mit flankierenden organisatorischen und kryptografischen Sicherungsmaßnahmen. Für US-Unternehmen wie Twilio Inc., Anthropic, PBC, 650 Industries, Inc. (Expo), Google LLC oder Apple Inc., die unter dem EU-US Data Privacy Framework zertifiziert sind, fungiert der Angemessenheitsbeschluss der Europäischen Kommission vom 10. Juli 2023 als rechtliche Transfergrundlage.</p>
     </section>
 
-    <h2 class="abschnitt-titel">8. Speicherdauer, Löschkonzepte und Kontodeaktivierung</h2>
+    <h2 class="abschnitt-titel">8. Speicherdauer, Löschkonzepte, Kontodeaktivierung und Testdaten</h2>
     <section class="karte">
-      <p class="karte-text">DropChat speichert personenbezogene Daten nur so lange, wie es zur Erfüllung der dargelegten Verarbeitungszwecke oder aufgrund gesetzlicher Aufbewahrungspflichten erforderlich ist.</p>
-      <p class="karte-text">Im regulären App-Betrieb führt das Entfernen einer Ausgabe durch den Nutzer zu einer weichen Löschung, bei der der Datensatz mit dem Status „gelöscht“ gekennzeichnet wird. Der Datensatz bleibt in der internen Datenbankarchitektur erhalten, um betrügerische Manipulationen an kollaborativen Abrechnungen zu verhindern und im Streitfall die Verrechnungshistorie rekonstruieren zu können.</p>
+      <p class="karte-text">DropChat speichert personenbezogene Daten nur so lange, wie es zur Erfüllung der dargelegten Verarbeitungszwecke oder aufgrund gesetzlicher Aufbewahrungspflichten erforderlich ist. Im regulären App-Betrieb führt das Entfernen einer offenen, noch unbezahlten Forderung durch den Ersteller zu einer weichen Löschung, bei der der Datensatz mit dem Status geloescht gekennzeichnet wird. Der Eintrag bleibt im Chat durchgestrichen als „Gelöscht“ (ohne Bankdaten und Aktionsknöpfe) erhalten, um Manipulationen an kollaborativen Abrechnungen zu verhindern und die Verrechnungshistorie nachvollziehbar zu halten.</p>
       <div class="karte-text">
-        <p>Leitet ein Nutzer über die Einstellungen die vollständige Löschung seines Benutzerkontos ein, greift eine kaskadierende Bereinigungsroutine:</p>
+        <p>Darüber hinaus greifen folgende automatisierte Lösch- und Bereinigungsfristen:</p>
         <ul class="karte-liste">
-          <li><strong>Identitäts- und Kontodaten:</strong> Das Profil, die E-Mail-Adresse, der Anzeigename, der Benutzername sowie die Telefonnummer werden vollständig und unwiderruflich aus der Datenbank und dem Authentifizierungssystem entfernt. Die Rufnummer wird für spätere Neuanmeldungen freigegeben.</li>
-          <li><strong>Bankverknüpfung:</strong> Die Verbindung bei finAPI wird gelöscht, wodurch nachgelagerte Schnittstellenabrufe augenblicklich blockiert werden.</li>
-          <li><strong>Private Verlaufsdaten:</strong> Eigene Ausgaben („Drops“), Kontoeingänge, hochgeladene Quittungsfotos im privaten Speicher, Profilbilder, Reaktionen und Telemetriedaten werden physisch aus der Primärdatenbank gelöscht.</li>
-          <li><strong>Kollaborative Chat- und Saldobestände:</strong> Nachrichten, erfasste Ausgabenforderungen, Rechnungsaufteilungen und Saldenbewegungen innerhalb bestehender Ausgabengruppen bleiben für die verbleibenden Gruppenmitglieder erhalten. Um den Bezug zur Person aufzuheben, wird der Verfassername systemweit durch den statischen Platzhalter „Gelöschtes Konto“ pseudonymisiert.</li>
+          <li><strong>Anonyme Suchsitzungen:</strong> Temporäre anonyme Sitzungen für die Personensuche im ausgeloggten Zustand werden nach Ablauf von 7 Tagen automatisch durch einen Cron-Job gelöscht, um Datensparsamkeit zu gewährleisten.</li>
+          <li><strong>Kontaktabgleich-Zähler:</strong> Protokolle zur Begrenzung der täglichen Kontaktabgleiche (maximal 20 Abfragen pro Tag für angemeldete Nutzer beziehungsweise maximal 3 Abfragen pro Tag für anonyme Suchsitzungen) werden nach 30 Tagen automatisch durch einen Cron-Job gelöscht.</li>
+          <li><strong>Inaktive Bankverbindungen:</strong> Zum Zweck der Speicherhygiene und nach Beendigung von Verbindungen werden technische finAPI-Nutzerkonten ohne aktive Bankverbindung automatisiert jeweils am Monatsletzten durch den Hintergrunddienst (bank-waechter) bereinigt.</li>
+          <li><strong>Push-Gerätetokens:</strong> Push-Gerätetokens werden beim Abmelden aus der App sofort entfernt und im Fall einer von Expo gemeldeten Ungültigkeit (DeviceNotRegistered) automatisch gelöscht, um fehlgeleitete Zustellungen zu vermeiden.</li>
+          <li><strong>Support-Anfragen:</strong> Eingehende Support- und Feedback-Anfragen werden nach abschließender Bearbeitung sowie nach Ablauf etwaiger gesetzlicher Nachweis- und Aufbewahrungsfristen gelöscht.</li>
+          <li><strong>Lokaler Gerätespeicher (vorrat.ts):</strong> Alle im lokalen Zwischenspeicher auf dem Endgerät abgelegten Chat-, Forderungs-, Mitglieder- und Bankdaten werden beim Abmelden vollständig vom Gerät gelöscht.</li>
         </ul>
       </div>
-      <p class="karte-text">Die fortdauernde Speicherung der anonymisierten Salden- und Forderungsbewegungen nach der Kontoschließung stützt sich auf Art. 6 Abs. 1 lit. f DSGVO: Sie dient dem überwiegenden berechtigten Interesse der verbliebenen Chat- und Gruppenmitglieder, einen lückenlosen, rechnerischen Nachweis über beglichene oder noch offene Verbindlichkeiten und geteilte Gruppenausgaben zu behalten.</p>
+      <p class="karte-text">Die Schaltflächen „Konto löschen“ und „Meine Daten“ in den App-Einstellungen sind in der Fassung per 29.11.2026 noch deaktiviert. Nutzer können ihr Recht auf vollständige Löschung ihres Benutzerkontos jederzeit formfrei per E-Mail an <a href="mailto:info@getdrop.chat">info@getdrop.chat</a> geltend machen. Auf entsprechende Anfrage hin wird eine manuelle Löschroutine durchgeführt, bei der Profil- und Authentifizierungsdaten (Telefonnummer, Kontoinhabername, Benutzername), private Bilddateien im Speicherordner person/&lt;person_id&gt;/, Einladungsprotokolle (einladung_gesendet), eigene Drops sowie Kontoeingänge entfernt und die Bankverbindung getrennt werden, während geteilte Chat- und Forderungshistorien zugunsten der verbliebenen Gruppen- und Chatpartner unter dem Platzhalter „Gelöschtes Konto“ pseudonymisiert fortbestehen (Art. 6 Abs. 1 lit. f DSGVO).</p>
+      <p class="karte-text">Für die App-Prüfung durch Apple und Google unterhält DropChat zudem technisch abgeschottete Demo-Konten (ist_demo) mit rein synthetischen Testbuchungen und fiktiven Demo-Partnern. Diese Demo-Konten haben keinerlei Berührungspunkte zu echten Nutzern, versenden keine Push-Nachrichten an echte Personen und werden jede Nacht um 03:30 Uhr Wiener Zeit automatisiert zurückgesetzt.</p>
     </section>
 
     <h2 class="abschnitt-titel">9. Rechte der betroffenen Personen und Aufsichtsbehörde</h2>
     <section class="karte">
       <div class="karte-text">
-        <p>Jedem Betroffenen stehen hinsichtlich der ihn betreffenden Verarbeitungen folgende Rechte nach der DSGVO zu:</p>
+        <p>Jedem Betroffenen stehen hinsichtlich der ihn betreffenden Verarbeitungen die folgenden Rechte nach der DSGVO zu:</p>
         <ul class="karte-liste">
           <li><strong>Recht auf Auskunft (Art. 15 DSGVO):</strong> Betroffene können jederzeit eine Bestätigung darüber verlangen, ob personenbezogene Daten verarbeitet werden, sowie Auskunft über Verarbeitungszwecke, Datenkategorien, Empfänger und Speicherdauern einfordern.</li>
           <li><strong>Recht auf Berichtigung (Art. 16 DSGVO):</strong> Bei Vorliegen unrichtiger oder unvollständiger Stammdaten besteht das Recht auf unmittelbare Berichtigung.</li>
@@ -509,7 +421,6 @@
     </nav>
     <nav class="fuss-zeile" aria-label="Weitere Seiten">
       <a href="konto-loeschen.html">Konto löschen</a>
-      <a href="teilnahmebedingungen.html">Teilnahmebedingungen Bonusprogramm</a>
     </nav>
     <span class="fusszeile-marke">© 2026 DropChat FlexKapG</span>
   </footer>
