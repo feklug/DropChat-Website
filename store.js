@@ -3,7 +3,7 @@
 //   iOS:     'https://apps.apple.com/app/id<apple-id>'
 //   Android: 'https://play.google.com/store/apps/details?id=com.feklug.dropchat'
 // Fehlt der Link für ein Gerät, gibt es dort keinen Store-Link (der Link „DropChat laden“ bleibt versteckt).
-var STORE = { ios: 'https://apps.apple.com/app/id6799634479', android: null };
+var STORE = { ios: 'https://apps.apple.com/app/id6799634479', android: 'https://play.google.com/store/apps/details?id=com.feklug.dropchat' };
 
 // Passender Store für dieses Gerät; am Computer der erste vorhandene.
 function storeZiel() {
