@@ -5,23 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>AGB – DropChat</title>
 <meta name="description" content="Allgemeine Geschäftsbedingungen von DropChat." />
-<meta name="theme-color" content="#FFFFFF" />
+<meta name="theme-color" content="#EFEBE3" />
 <link rel="icon" href="favicon.png" type="image/png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Silkscreen&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="kopf">
-    <div class="kopf-innen">
-      <a class="zurueck" href="index.html" aria-label="Zurück">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
-        <span class="zurueck-text">Zurück</span>
-      </a>
-      <h1 class="kopf-titel">AGB</h1>
-    </div>
+  <header class="leiste">
+    <a class="leiste-marke" href="app/" aria-label="DropChat-App laden"><img class="leiste-icon" src="app-icon.svg" alt="" />DropChat</a>
+    <span class="domain">getdrop.chat</span>
   </header>
+  <nav class="zurueck-leiste">
+    <a class="zurueck" href="index.html"><span class="rund"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7" /></svg></span>Zurück</a>
+  </nav>
+  <div class="titel">
+    <h1>AGB</h1>
+  </div>
 
   <main class="seite">
 
@@ -154,16 +155,14 @@
     </section>
   </main>
 
-  <footer class="fusszeile">
-    <nav class="fuss-zeile" aria-label="Rechtliches">
+  <footer class="fuss">
+    <nav aria-label="Rechtliches">
       <a href="impressum.html">Impressum</a>
       <a href="datenschutz.html">Datenschutzerklärung</a>
       <a href="agb.html" aria-current="page">AGB</a>
-    </nav>
-    <nav class="fuss-zeile" aria-label="Weitere Seiten">
       <a href="konto-loeschen.html">Konto löschen</a>
     </nav>
-    <span class="fusszeile-marke">© 2026 DropChat FlexKapG</span>
+    <span class="fuss-marke">© 2026 DropChat FlexKapG</span>
   </footer>
   <script src="zurueck.js"></script>
 </body>

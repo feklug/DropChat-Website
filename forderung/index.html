@@ -7,118 +7,122 @@
 <meta name="referrer" content="no-referrer" />
 <meta name="robots" content="noindex" />
 <meta name="description" content="Deine Forderung in DropChat ansehen und überweisen." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Forderung – DropChat" />
+<meta property="og:description" content="Deine Forderung in DropChat ansehen und überweisen." />
+<meta property="og:site_name" content="DropChat" />
+<meta property="og:image" content="https://getdrop.chat/og-vorschau.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="DropChat – der Messenger für Geld" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://getdrop.chat/og-vorschau.png" />
 <link rel="icon" href="../favicon.png" type="image/png" />
-<meta name="theme-color" content="#FFFFFF" />
+<meta name="theme-color" content="#EFEBE3" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Silkscreen&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="../styles.css" />
 <style>
-  .f-seite { padding-top: 24px; }
-  .f-hallo { font-size: 15px; line-height: 20px; color: var(--text-2); }
-  .f-titel { margin-top: 4px; font-size: 26px; line-height: 32px; font-weight: 800; letter-spacing: -0.5px; }
-  .f-karte { margin-top: 20px; padding: 16px; display: flex; flex-direction: column; gap: 12px; border-radius: 20px 20px 20px 6px; }
-  .f-kopf { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 700; }
-  .f-icon { width: 32px; height: 32px; border-radius: 10px; background: var(--flaeche); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-  .f-status { margin-left: auto; font-size: 13px; font-weight: 700; color: var(--akzent-dunkel); }
-  .f-betrag { font-size: 34px; line-height: 40px; font-weight: 800; letter-spacing: -1px; }
-  .f-betrag-unter { font-size: 13px; line-height: 18px; color: var(--text-2); }
-  .f-drop { padding: 10px 12px; display: flex; align-items: center; gap: 10px; border: 1px solid var(--rand); border-radius: 14px; }
-  .f-drop-icon { width: 36px; height: 36px; border-radius: 12px; background: var(--flaeche); color: var(--akzent-dunkel); font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-  .f-drop-name { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 6px; font-size: 15px; font-weight: 700; }
-  .f-drop-name small { font-size: 12px; font-weight: 500; color: var(--text-2); }
-  .f-drop-summe { font-size: 15px; font-weight: 700; }
-  .f-ueberweisen { margin-top: 24px; }
-  .f-ueberweisen h2 { margin-bottom: 4px; font-size: 15px; line-height: 20px; font-weight: 700; }
-  .f-liste { list-style: none; }
-  .f-zeile { min-height: 60px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--linie); }
-  .f-zeile:last-child { border-bottom: 0; }
-  .f-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
-  .f-label { font-size: 12px; line-height: 16px; color: var(--text-2); }
-  .f-wert { font-size: 15px; line-height: 20px; font-weight: 600; overflow-wrap: anywhere; }
-  .f-kopiert { font-size: 13px; font-weight: 600; color: var(--akzent-dunkel); }
-  .f-kopieren { width: 44px; height: 44px; margin-right: -10px; border: 0; border-radius: 22px; background: transparent; display: flex; align-items: center; justify-content: center; flex-shrink: 0; cursor: pointer; }
-  .f-kopieren:focus-visible { outline: 2px solid var(--akzent); }
-  .f-hinweis { margin-top: 12px; font-size: 13px; line-height: 1.55; color: var(--text-2); }
-  .f-knoepfe { margin-top: 24px; display: flex; }
-  .f-knopf { flex: 1; min-height: 56px; border-radius: var(--r-pille); background: var(--akzent-dunkel); color: var(--weiss); font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; text-decoration: none; }
-  .f-knopf:hover { background: var(--akzent); }
-  .f-durchgestrichen .f-betrag, .f-durchgestrichen .f-drop-summe { text-decoration: line-through; color: var(--text-3); }
-  .f-leer { margin-top: 48px; text-align: center; color: var(--text-2); font-size: 15px; line-height: 1.55; }
-  .f-leer strong { display: block; margin-bottom: 6px; color: var(--text); font-size: 20px; }
-  .f-wahl-liste { margin-top: 16px; list-style: none; display: flex; flex-direction: column; gap: 10px; }
-  .f-wahl-knopf { width: 100%; min-height: 56px; padding: 0 20px; border: 1px solid var(--rand); border-radius: var(--r-pille); background: var(--weiss); color: var(--text); font: inherit; font-size: 17px; font-weight: 700; display: flex; align-items: center; justify-content: space-between; cursor: pointer; }
-  .f-wahl-knopf small { font-size: 15px; font-weight: 600; color: var(--text-2); }
-  .f-wahl-knopf:focus-visible { outline: 2px solid var(--akzent); }
-  .f-andere { margin-top: 8px; padding: 0; border: 0; background: none; color: var(--akzent-dunkel); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
-  [hidden] { display: none !important; }
+  /* Forderung wie das Board „Website – Forderung offen“: Karte wie in der App, Überweisen-Liste mit Tinten-Linien. */
+  .f-andere { align-self: flex-start; margin-top: 2px; padding: 0; border: 0; background: none; color: var(--tinte); font: inherit; font-size: 14px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px; cursor: pointer; }
+  .f-karte-block { padding-top: 18px; padding-right: calc(var(--rand) + 4px); }
+  .f-kopf { display: flex; align-items: center; gap: 8px; font-size: 16px; line-height: 22px; font-weight: 800; }
+  .f-betrag { font-size: 38px; line-height: 42px; font-weight: 800; letter-spacing: -0.045em; font-variant-numeric: tabular-nums; }
+  .f-betrag-unter { font-size: 13px; line-height: 18px; color: var(--tinte-2); }
+  .f-drop { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1.5px dashed var(--tinte); border-bottom: 1.5px dashed var(--tinte); }
+  .f-drop-icon { width: 48px; height: 48px; flex-shrink: 0; border: var(--linie); border-radius: 12px; background: var(--papier); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800; }
+  .f-drop-text { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 6px; }
+  .f-drop-name { font-size: 15px; line-height: 20px; font-weight: 800; overflow-wrap: anywhere; }
+  .f-drop-datum { font-size: 12px; line-height: 16px; color: var(--tinte-2); white-space: nowrap; }
+  .f-drop-summe { flex-shrink: 0; font-size: 15px; line-height: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .f-geloescht { opacity: 0.6; }
+  .f-geloescht .f-betrag, .f-geloescht .f-drop-summe { text-decoration: line-through; }
+  .f-kopiert { font-family: var(--stempel); font-size: 11px; padding: 3px 7px; background: var(--tinte); color: var(--papier); }
+  .f-kopiert:empty { display: none; }
+  .f-kopieren { width: 44px; height: 44px; flex-shrink: 0; border: var(--linie); border-radius: 12px; background: transparent; color: var(--tinte); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+  .f-kopieren:hover { border-color: var(--lila); }
+  .f-wahl { width: 100%; min-height: 62px; padding: 0; border: 0; background: none; color: var(--tinte); font: inherit; display: flex; align-items: center; gap: 12px; text-align: left; cursor: pointer; }
+  .f-wahl-name { flex: 1; min-width: 0; font-size: 16px; font-weight: 800; overflow-wrap: anywhere; }
+  .f-wahl-betrag { font-size: 16px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .f-wahl:hover .f-wahl-name { color: var(--lila); }
+  .f-leer-bild { height: 200px; align-items: center; justify-content: center; border-radius: 18px; background: var(--papier); }
+  .f-leer-bild img { width: 80px; height: 104px; image-rendering: pixelated; }
 </style>
 </head>
 <body>
-  <header class="kopf">
-    <div class="kopf-innen">
-      <a class="zurueck" href="../index.html" aria-label="Zur Startseite">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
-        <span class="zurueck-text">DropChat</span>
-      </a>
-      <h1 class="kopf-titel">Forderung</h1>
-    </div>
+  <header class="leiste">
+    <a class="leiste-marke" href="../app/" aria-label="DropChat-App laden"><img class="leiste-icon" src="../app-icon.svg" alt="" />DropChat</a>
+    <span class="domain">getdrop.chat</span>
   </header>
+  <nav class="zurueck-leiste">
+    <a class="zurueck" href="../index.html"><span class="rund"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7" /></svg></span>DropChat</a>
+  </nav>
 
-  <main class="seite f-seite">
-    <p id="laden" class="f-leer" role="status">Lade deine Forderung …</p>
+  <main>
+    <div class="titel" id="laden" role="status"><p>Lade deine Forderung …</p></div>
 
-    <div id="ungueltig" class="f-leer" hidden>
-      <strong>Dieser Link ist nicht mehr gültig.</strong>
-      Frag bei der Person nach, die dir den Link geschickt hat. Sie kann dir einen neuen schicken.
+    <div id="ungueltig" hidden>
+      <div class="titel">
+        <h1>Dieser Link ist nicht mehr gültig.</h1>
+        <p>Frag bei der Person nach, die dir den Link geschickt hat. Sie kann dir einen neuen schicken.</p>
+      </div>
+      <div class="block">
+        <div class="karte f-leer-bild"><img src="../tropfen-grau.svg" alt="" /><span class="stempel grau">abgelaufen</span></div>
+      </div>
     </div>
 
     <div id="wahl" hidden>
-      <p class="f-hallo" id="wahlHallo"></p>
-      <h2 class="f-titel">Wer bist du?</h2>
-      <ul class="f-wahl-liste" id="wahlListe"></ul>
+      <div class="titel">
+        <span class="vor" id="wahlHallo"></span>
+        <h1>Wer bist du?</h1>
+      </div>
+      <section class="block">
+        <h2 class="ueber">Personen</h2>
+        <ul class="liste" id="wahlListe"></ul>
+      </section>
     </div>
 
     <div id="inhalt" hidden>
-      <p class="f-hallo" id="hallo"></p>
-      <button type="button" class="f-andere" id="andere" hidden>Nicht du? Andere Person wählen</button>
-      <h2 class="f-titel" id="titel"></h2>
+      <div class="titel">
+        <span class="vor" id="hallo"></span>
+        <h1 id="titel"></h1>
+        <button type="button" class="f-andere" id="andere" hidden>Nicht du? Andere Person wählen</button>
+      </div>
 
-      <article class="karte f-karte" id="karte">
-        <div class="f-kopf">
-          <span class="f-icon">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5B3FD9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z" /><path d="M9 8h6" /><path d="M9 12h6" /></svg>
-          </span>
-          <span>Forderung</span>
-          <span class="f-status" id="status" hidden></span>
-        </div>
-        <div>
-          <div class="f-betrag" id="betrag"></div>
-          <div class="f-betrag-unter">das zahlst du</div>
-        </div>
-        <div class="f-drop" id="drop" hidden>
-          <span class="f-drop-icon" id="dropIcon"></span>
-          <span class="f-drop-name"><span id="dropName"></span><small id="dropDatum"></small></span>
-          <span class="f-drop-summe" id="dropSumme"></span>
-        </div>
-      </article>
+      <div class="block f-karte-block">
+        <article class="karte" id="karte">
+          <div class="f-kopf"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z" /><path d="M9 8h6" /><path d="M9 12h6" /></svg><span>Forderung</span></div>
+          <div>
+            <div class="f-betrag" id="betrag"></div>
+            <div class="f-betrag-unter">das zahlst du</div>
+          </div>
+          <div class="f-drop" id="drop" hidden>
+            <span class="f-drop-icon" id="dropIcon" aria-hidden="true"></span>
+            <span class="f-drop-text"><span class="f-drop-name" id="dropName"></span><span class="f-drop-datum" id="dropDatum"></span></span>
+            <span class="f-drop-summe" id="dropSumme"></span>
+          </div>
+          <div><span class="stempel" id="status"></span></div>
+        </article>
+      </div>
 
-      <section class="f-ueberweisen" id="ueberweisen">
-        <h2>Überweisen an</h2>
-        <ul class="f-liste" id="liste"></ul>
-        <p class="f-hinweis" id="hinweis"></p>
+      <section class="block" id="ueberweisen">
+        <h2 class="ueber">Überweisen an</h2>
+        <ul class="liste" id="liste"></ul>
+        <p class="hinweis" id="hinweis"></p>
       </section>
 
-      <div class="f-knoepfe"><a class="f-knopf" href="/app">In DropChat sehen</a></div>
+      <div class="knoepfe"><a class="knopf" href="/app">In DropChat sehen</a></div>
     </div>
   </main>
 
-  <footer class="fusszeile">
-    <nav class="fuss-zeile" aria-label="Weitere Seiten">
+  <footer class="fuss">
+    <nav aria-label="Weitere Seiten">
       <a href="../index.html">Mehr über DropChat</a>
     </nav>
   </footer>
 
+  <script src="../zurueck.js"></script>
   <script>
     // Daten holt die Edge Function forderung-link (ohne Anmeldung): einen Anteil oder (gemeinsamer Link) die Schuldner ohne DropChat.
     var FUNKTION = 'https://egrepwynlnfkkrlnessa.supabase.co/functions/v1/forderung-link';
@@ -137,14 +141,11 @@
 
     function zeile(label, wert, kopierwert) {
       var li = document.createElement('li');
-      li.className = 'f-zeile';
-      var text = document.createElement('span');
-      text.className = 'f-text';
-      var l = document.createElement('span');
-      l.className = 'f-label';
+            var text = document.createElement('span');
+      text.className = 'lw';
+      var l = document.createElement('small');
       l.textContent = label;
-      var w = document.createElement('span');
-      w.className = 'f-wert';
+      var w = document.createElement('b');
       w.textContent = wert;
       text.append(l, w);
       var ok = document.createElement('span');
@@ -154,7 +155,7 @@
       knopf.type = 'button';
       knopf.className = 'f-kopieren';
       knopf.setAttribute('aria-label', label + ' kopieren');
-      knopf.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5B3FD9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg>';
+      knopf.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><rect x="9" y="9" width="11" height="11"></rect><path d="M5 15V4h11"></path></svg>';
       knopf.onclick = function () {
         kopieren(kopierwert).then(
           function () { ok.textContent = 'Kopiert'; setTimeout(function () { ok.textContent = ''; }, 2000); },
@@ -205,9 +206,10 @@
         $('dropSumme').textContent = euro(d.gesamt_cent) + ' €';
       }
       var offen = d.status === 'offen';
-      $('karte').classList.toggle('f-durchgestrichen', d.status === 'geloescht');
-      $('status').hidden = offen;
-      $('status').textContent = d.status === 'bezahlt' ? 'Bezahlt ✓' : 'Gelöscht';
+      $('karte').classList.toggle('f-geloescht', d.status === 'geloescht');
+      // Status wie in der App unter der Drop-Zeile: ausstehend, bezahlt ✓ (lila), gelöscht (grau).
+      $('status').className = 'stempel' + (d.status === 'bezahlt' ? ' lila' : d.status === 'geloescht' ? ' grau' : '');
+      $('status').innerHTML = offen ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9"></path></svg>ausstehend' : d.status === 'bezahlt' ? 'bezahlt ✓' : 'gelöscht';
       $('ueberweisen').hidden = !offen;
       if (d.status === 'geloescht') $('titel').textContent = d.ersteller + ' hat die Forderung gelöscht';
       if (d.status === 'bezahlt') $('titel').textContent = 'Das ist schon bezahlt. Danke!';
@@ -231,12 +233,15 @@
         var li = document.createElement('li');
         var knopf = document.createElement('button');
         knopf.type = 'button';
-        knopf.className = 'f-wahl-knopf';
+        knopf.className = 'f-wahl';
         var name = document.createElement('span');
+        name.className = 'f-wahl-name';
         name.textContent = p.schuldner;
-        var betrag = document.createElement('small');
+        var betrag = document.createElement('span');
+        betrag.className = p.status === 'bezahlt' ? 'stempel lila' : 'f-wahl-betrag';
         betrag.textContent = p.status === 'bezahlt' ? 'bezahlt' : euro(p.betrag_cent) + ' €';
         knopf.append(name, betrag);
+        knopf.insertAdjacentHTML('beforeend', '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg>');
         knopf.onclick = function () {
           forderungZeigen(Object.assign({}, g, p));
           $('andere').hidden = false;
@@ -268,7 +273,7 @@
         .catch(function (fehler) {
           console.error('Forderung nicht geladen', fehler);
           $('laden').hidden = false;
-          $('laden').textContent = 'Das hat nicht geklappt. Bitte versuch es gleich noch einmal.';
+          $('laden').firstElementChild.textContent = 'Das hat nicht geklappt. Bitte versuch es gleich noch einmal.';
         });
     }
 

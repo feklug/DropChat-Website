@@ -5,39 +5,37 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Konto löschen – DropChat</title>
   <meta name="description" content="Fordere die Löschung deines DropChat-Kontos an oder lösche es direkt in den Einstellungen der App." />
-  <meta name="theme-color" content="#FFFFFF" />
+  <meta name="theme-color" content="#EFEBE3" />
   <link rel="icon" href="favicon.png" type="image/png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Silkscreen&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="kopf">
-    <div class="kopf-innen">
-      <a class="zurueck" href="index.html" aria-label="Zurück">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
-        <span class="zurueck-text">Zurück</span>
-      </a>
-      <h1 class="kopf-titel">Konto löschen</h1>
-    </div>
+  <header class="leiste">
+    <a class="leiste-marke" href="app/" aria-label="DropChat-App laden"><img class="leiste-icon" src="app-icon.svg" alt="" />DropChat</a>
+    <span class="domain">getdrop.chat</span>
   </header>
+  <nav class="zurueck-leiste">
+    <a class="zurueck" href="index.html"><span class="rund"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7" /></svg></span>Zurück</a>
+  </nav>
+  <div class="titel">
+    <h1>Konto löschen</h1>
+    <p>Du kannst dein Konto direkt in der DropChat-App unter <strong>Einstellungen</strong> löschen.</p>
+  </div>
 
-  <main class="seite">
+  <main>
+    <section class="block" style="padding-top: 28px">
+      <h2 class="ueber">Löschung über das Formular anfordern</h2>
+      <p class="trennlinien">Alternativ kannst du hier die Löschung deines Kontos anfordern. Wir kontaktieren dich anschließend per E-Mail, um zu bestätigen, dass du dein Konto wirklich löschen möchtest. Durch das Absenden wird dein Konto noch nicht gelöscht.</p>
 
-      <section class="karte" aria-label="Konto in der App löschen">
-        <p class="karte-text">Du kannst dein Konto direkt in der DropChat-App unter <strong>Einstellungen</strong> löschen.</p>
-      </section>
-
-      <h2 class="abschnitt-titel">Löschung über das Formular anfordern</h2>
-      <p class="loeschung-info">Alternativ kannst du hier die Löschung deines Kontos anfordern. Wir kontaktieren dich anschließend per E-Mail, um zu bestätigen, dass du dein Konto wirklich löschen möchtest. Durch das Absenden wird dein Konto noch nicht gelöscht.</p>
-
-      <form class="loeschung-formular karte" action="https://formsubmit.co/info@getdrop.chat" method="POST" accept-charset="UTF-8">
+      <form class="formular" action="https://formsubmit.co/info@getdrop.chat" method="POST" accept-charset="UTF-8">
         <input type="hidden" name="_subject" value="DropChat: Anfrage zur Kontolöschung" />
         <input type="hidden" name="_template" value="table" />
         <input type="hidden" name="Anliegen" value="Bitte kontaktiert mich zur Bestätigung meiner Kontolöschung. Dieses Formular ist noch keine endgültige Löschbestätigung." />
 
-        <p class="loeschung-pflicht">Alle drei Felder sind Pflichtfelder. Bitte verwende die Kontaktdaten deines DropChat-Kontos.</p>
+        <p class="hinweis">Alle drei Felder sind Pflichtfelder. Bitte verwende die Kontaktdaten deines DropChat-Kontos.</p>
         <label for="name">Name</label>
         <input id="name" name="name" type="text" autocomplete="name" maxlength="120" pattern=".*\S.*" required />
 
@@ -46,24 +44,23 @@
 
         <label for="telefon">Telefonnummer</label>
         <input id="telefon" name="Telefonnummer" type="tel" autocomplete="tel" inputmode="tel" placeholder="z. B. +43 660 1234567" maxlength="40" pattern="[+0-9][0-9\s\(\)\.\-]{5,39}" aria-describedby="telefon-hinweis" required />
-        <p id="telefon-hinweis" class="loeschung-hinweis">Bitte mit Ländervorwahl angeben.</p>
+        <p id="telefon-hinweis" class="hinweis hinweis-feld">Bitte mit Ländervorwahl angeben.</p>
 
-        <p class="loeschung-hinweis">Deine Angaben werden über <a href="https://formsubmit.co/privacy.pdf" target="_blank" rel="noopener noreferrer">FormSubmit</a> an <a href="mailto:info@getdrop.chat">info@getdrop.chat</a> gesendet, damit wir deine Anfrage bearbeiten und dich kontaktieren können. Weitere Informationen findest du in unserer <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
-        <button class="loeschung-senden" type="submit">Kontolöschung anfordern</button>
-        <p class="loeschung-hinweis">Nach dem Absenden wirst du zur Sicherheitsprüfung und Versandbestätigung von FormSubmit weitergeleitet. Falls der Versand nicht klappt, kannst du uns direkt an <a href="mailto:info@getdrop.chat?subject=Anfrage%20zur%20Kontol%C3%B6schung">info@getdrop.chat</a> schreiben.</p>
+        <p class="hinweis">Deine Angaben werden über <a href="https://formsubmit.co/privacy.pdf" target="_blank" rel="noopener noreferrer">FormSubmit</a> an <a href="mailto:info@getdrop.chat">info@getdrop.chat</a> gesendet, damit wir deine Anfrage bearbeiten und dich kontaktieren können. Weitere Informationen findest du in unserer <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+        <button class="knopf" type="submit">Kontolöschung anfordern</button>
+        <p class="hinweis">Nach dem Absenden wirst du zur Sicherheitsprüfung und Versandbestätigung von FormSubmit weitergeleitet. Falls der Versand nicht klappt, kannst du uns direkt an <a href="mailto:info@getdrop.chat?subject=Anfrage%20zur%20Kontol%C3%B6schung">info@getdrop.chat</a> schreiben.</p>
       </form>
+    </section>
   </main>
 
-  <footer class="fusszeile">
-    <nav class="fuss-zeile" aria-label="Rechtliches">
+  <footer class="fuss">
+    <nav aria-label="Rechtliches">
       <a href="impressum.html">Impressum</a>
       <a href="datenschutz.html">Datenschutzerklärung</a>
       <a href="agb.html">AGB</a>
-    </nav>
-    <nav class="fuss-zeile" aria-label="Weitere Seiten">
       <a href="konto-loeschen.html" aria-current="page">Konto löschen</a>
     </nav>
-    <span class="fusszeile-marke">© 2026 DropChat FlexKapG</span>
+    <span class="fuss-marke">© 2026 DropChat FlexKapG</span>
   </footer>
   <script src="zurueck.js"></script>
 </body>

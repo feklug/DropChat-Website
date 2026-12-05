@@ -2,30 +2,38 @@
 // und für /app (den Link, den die Einladungen aus der App verschicken).
 //   iOS:     'https://apps.apple.com/app/id<apple-id>'
 //   Android: 'https://play.google.com/store/apps/details?id=com.feklug.dropchat'
-// Solange beides null ist, zeigen beide Seiten „Bald verfügbar“; fehlt nur einer, steht dort „bald“.
+// Fehlt der Link für ein Gerät, gibt es dort keinen Store-Link (der Link „DropChat laden“ bleibt versteckt).
 var STORE = { ios: 'https://apps.apple.com/app/id6799634479', android: null };
 
-// Nur auf /app: auf dem iPhone bzw. Android direkt in den passenden Store springen.
-function storeWeiterleiten() {
+// Passender Store für dieses Gerät; am Computer der erste vorhandene.
+function storeZiel() {
   var ua = navigator.userAgent;
   var istIos = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  var ziel = istIos ? STORE.ios : /Android/.test(ua) ? STORE.android : null;
+  if (istIos) return STORE.ios;
+  if (/Android/.test(ua)) return STORE.android;
+  return STORE.ios || STORE.android;
+}
+
+// Nur auf /app ohne Einladung: auf dem iPhone bzw. Android direkt in den passenden Store springen.
+function storeWeiterleiten() {
+  var ua = navigator.userAgent;
+  if (!/iPhone|iPad|iPod|Android/.test(ua) && !(navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) return;
+  var ziel = storeZiel();
   if (ziel) location.replace(ziel);
 }
 
-// Sobald es mindestens einen Store-Link gibt: statt „Bald verfügbar“ die Knöpfe zeigen,
-// ein Store ohne Link erscheint als ausgegrauter Knopf mit „bald“.
-function storeZeigen() {
-  if (!STORE.ios && !STORE.android) return;
-  document.getElementById('titel').textContent = 'DropChat laden';
-  document.getElementById('text').textContent = 'Geld unter Freunden, direkt im Chat.';
-  var knoepfe = document.getElementById('knoepfe');
-  [['Laden im App Store', 'iPhone – bald verfügbar', STORE.ios],
-   ['Jetzt bei Google Play', 'Android – bald verfügbar', STORE.android]].forEach(function (e) {
-    var k = document.createElement(e[2] ? 'a' : 'span');
-    if (e[2]) k.href = e[2];
-    else k.className = 'bald';
-    k.textContent = e[2] ? e[0] : e[1];
-    knoepfe.appendChild(k);
+// Link „DropChat laden“ zeigen. Mit ganzeFlaeche führt auch ein Tipp irgendwo auf die Fläche (Startseite) in den Store.
+function storeZeigen(ganzeFlaeche) {
+  var ziel = storeZiel();
+  var link = document.getElementById('laden');
+  if (!ziel || !link) return;
+  link.href = ziel;
+  link.hidden = false;
+  if (!ganzeFlaeche) return;
+  var flaeche = document.querySelector('.mitte');
+  flaeche.classList.add('zum-store');
+  flaeche.addEventListener('click', function (e) {
+    if (e.target.closest('a')) return;
+    location.href = ziel;
   });
 }

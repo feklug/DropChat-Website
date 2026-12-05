@@ -5,34 +5,43 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>DropChat – Geld unter Freunden, direkt im Chat</title>
 <meta name="description" content="DropChat: Ausgaben mit Freunden teilen, Forderungen schicken und direkt im Chat abrechnen." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="DropChat – Geld unter Freunden, direkt im Chat" />
+<meta property="og:description" content="DropChat: Ausgaben mit Freunden teilen, Forderungen schicken und direkt im Chat abrechnen." />
+<meta property="og:site_name" content="DropChat" />
+<meta property="og:image" content="https://getdrop.chat/og-vorschau.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="DropChat – der Messenger für Geld" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://getdrop.chat/og-vorschau.png" />
 <link rel="icon" href="favicon.png" type="image/png" />
-<meta name="theme-color" content="#FFFFFF" />
+<meta name="theme-color" content="#EFEBE3" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Silkscreen&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="styles.css" />
 <script src="store.js"></script>
 </head>
 <body>
-  <main class="laden">
-    <img class="laden-icon" src="icon.png" alt="" />
-    <h1 id="titel">Bald verfügbar</h1>
-    <p id="text">DropChat kommt bald in den App Store und zu Google Play.</p>
-    <div class="laden-knoepfe" id="knoepfe"></div>
+  <main class="mitte">
+    <div class="marke-gross">
+      <img src="tropfen.svg" alt="" width="60" height="78" />
+      <h1><b>dropchat</b><span>der Messenger für Geld</span></h1>
+    </div>
+    <a class="pfeil-link" id="laden" href="#" hidden>DropChat laden<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></a>
   </main>
 
-  <footer class="fusszeile">
-    <nav class="fuss-zeile" aria-label="Rechtliches">
+  <footer class="fuss mittig">
+    <nav aria-label="Rechtliches">
       <a href="impressum.html">Impressum</a>
       <a href="datenschutz.html">Datenschutzerklärung</a>
       <a href="agb.html">AGB</a>
-    </nav>
-    <nav class="fuss-zeile" aria-label="Weitere Seiten">
       <a href="konto-loeschen.html">Konto löschen</a>
     </nav>
-    <span class="fusszeile-marke">© 2026 DropChat FlexKapG</span>
+    <span class="fuss-marke">© 2026 DropChat FlexKapG</span>
   </footer>
 
-  <script>storeZeigen();</script>
+  <script>storeZeigen(true);</script>
 </body>
 </html>
