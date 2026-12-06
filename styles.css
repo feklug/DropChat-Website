@@ -131,6 +131,43 @@ a:hover {
   letter-spacing: -0.2px;
 }
 
+/* Startseite: Tropfen mit den Kategorie-Objekten im Saturn-Kreis, darunter die Wortmarke (wie Store-Bild 1). */
+.saturn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  text-align: center;
+}
+
+.saturn img {
+  display: block;
+  width: min(100%, 420px);
+  height: auto;
+}
+
+.saturn h1 {
+  margin: 0;
+}
+
+.saturn b {
+  display: block;
+  font-size: 54px;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.055em;
+}
+
+.saturn span {
+  display: block;
+  margin-top: 8px;
+  font-size: 18px;
+  line-height: 1.2;
+  font-weight: 500;
+  color: var(--tinte-2);
+  letter-spacing: -0.01em;
+}
+
 /* Kleiner Link wie „Weitere Stats“ in der App: unterstrichen, mit Pfeil. */
 .pfeil-link {
   display: inline-flex;
@@ -336,6 +373,10 @@ a:hover {
 .mitte .knopf {
   max-width: 342px;
   margin-top: 20px;
+}
+
+.saturn + .knopf {
+  margin-top: 32px;
 }
 
 .mitte .knopf + .pfeil-link {
@@ -637,6 +678,18 @@ a:hover {
   .marke-gross img {
     width: 90px;
     height: 117px;
+  }
+
+  .saturn img {
+    width: 560px;
+  }
+
+  .saturn b {
+    font-size: 84px;
+  }
+
+  .saturn span {
+    font-size: 26px;
   }
 
   .marke-gross b {
