@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>DropChat</title>
+<meta name="robots" content="noindex" />
+<meta name="referrer" content="no-referrer" />
+<link rel="icon" href="../favicon.png" type="image/png" />
+<link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+<meta name="theme-color" content="#EFEBE3" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Silkscreen&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../styles.css" />
+<script>
+  // Tracking-Link (Dashboard → Metriken → 09 Website): Klick zählen (website_link_oeffnen), dann immer weiter zu /app –
+  // auch bei unbekanntem Link oder Netzfehler. Gezählt wird nur der Klick je Link und Tag, ohne IP, Cookies oder Browserdaten.
+  (function () {
+    var weiter = function () { location.replace(new URL('../app/', location.href).href); };
+    var code = new URLSearchParams(location.search).get('c') || '';
+    if (!/^[a-z0-9-]{2,40}$/i.test(code)) return weiter();
+    var zaehlen = fetch('https://egrepwynlnfkkrlnessa.supabase.co/rest/v1/rpc/website_link_oeffnen', {
+      method: 'POST',
+      keepalive: true,
+      headers: { 'Content-Type': 'application/json', apikey: 'sb_publishable_ttqHXw6nFH3jbKG-bLqEdw_YituSk_J' },
+      body: JSON.stringify({ p_code: code }),
+    }).catch(function () {});
+    // Höchstens 1,5 s auf die Zählung warten, damit niemand hängen bleibt.
+    Promise.race([zaehlen, new Promise(function (r) { setTimeout(r, 1500); })]).then(weiter);
+  })();
+</script>
+</head>
+<body>
+  <main class="mitte">
+    <div class="saturn">
+      <img src="../saturn.svg" alt="" width="361" height="213" />
+      <h1><b>dropchat</b><span role="status">Einen Moment …</span></h1>
+    </div>
+    <a class="knopf" href="../app/">Weiter zu DropChat</a>
+  </main>
+</body>
+</html>
