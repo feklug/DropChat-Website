@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Profil – DropChat</title>
+<meta name="referrer" content="no-referrer" />
+<meta name="robots" content="noindex" />
+<meta name="description" content="Momente auf DropChat ansehen." />
+<meta property="og:type" content="profile" />
+<meta property="og:title" content="Momente auf DropChat" />
+<meta property="og:description" content="Wo es war, wann und ein Satz dazu: Momente auf DropChat. It's all about the moment." />
+<meta property="og:site_name" content="DropChat" />
+<meta property="og:image" content="https://getdrop.chat/og-vorschau.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="DropChat – der Messenger für Geld" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://getdrop.chat/og-vorschau.png" />
+<link rel="icon" href="../favicon.png" type="image/png" />
+<link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+<meta name="theme-color" content="#EFEBE3" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Silkscreen&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../styles.css?v=2026-12-23" />
+<style>
+  /* Profil wie in der iPhone-App (4.1 Profil Person: PersonProfil.tsx, MomentProfil.tsx): die Karte füllt die Seite und steht
+     still, darüber ab 232 px das Panel mit Profilbild halb über der Kante, Name, €DropTag und den Momenten zu zweit. Beim
+     Scrollen schiebt sich das Panel über die Karte. Unten fixiert „Chatten“. */
+  body { background: var(--landkarte); }
+  .p-karte { position: fixed; inset: 0; z-index: 0; }
+  /* Die Seite über der Karte lässt Finger und Maus zur Karte durch, nur das Panel und der Knopf oben nehmen sie. */
+  .p-seite { position: relative; z-index: 1; pointer-events: none; }
+  .p-seite > * { pointer-events: auto; }
+  /* Statt X und „…“ des Sheets: DropChat als Glasknopf oben links. */
+  .p-marke { position: absolute; top: calc(12px + env(safe-area-inset-top)); left: 16px; height: 40px; padding: 0 14px 0 6px; border-radius: 20px; background: rgba(251, 246, 236, 0.72); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); box-shadow: 0 0 0 0.5px rgba(22, 19, 15, 0.08), 0 4px 16px rgba(22, 19, 15, 0.12); display: flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 800; letter-spacing: -0.3px; text-decoration: none; }
+  .p-marke:hover { color: var(--tinte); }
+  .p-marke img { width: 28px; height: 28px; border-radius: 8px; }
+  .p-panel { position: relative; max-width: 480px; min-height: calc(100vh - 232px); min-height: calc(100dvh - 232px); margin: 232px auto 0; padding-bottom: 40px; border-radius: 30px 30px 0 0; background: var(--papier); box-shadow: 0 -6px 24px rgba(22, 19, 15, 0.1); }
+  .p-panel.mit-chatten { padding-bottom: calc(100px + 82px + env(safe-area-inset-bottom)); }
+  .p-avatar { position: absolute; top: -52px; left: 50%; width: 96px; height: 96px; margin-left: -48px; border-radius: 50%; overflow: hidden; background: var(--tinte); box-shadow: 0 0 0 0.5px rgba(22, 19, 15, 0.08), 0 4px 16px rgba(22, 19, 15, 0.12); display: flex; align-items: center; justify-content: center; }
+  .p-avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .p-name, .p-unter { padding: 0 20px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .p-name { min-height: 86px; padding-top: 52px; font-size: 30px; line-height: 34px; font-weight: 800; letter-spacing: -1px; }
+  .p-unter { min-height: 24px; margin-top: 4px; font-size: 14.5px; line-height: 20px; font-weight: 500; color: var(--tinte-3); }
+  /* Momente zu zweit, 12 px dazwischen, außen 20. */
+  .p-inhalt { padding: 18px 20px 0; display: flex; flex-direction: column; gap: 12px; }
+  .p-raster { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; }
+  .p-raster:empty { display: none; }
+  /* Pin angetippt: darüber der Ort und „Alle Momente“. */
+  .p-am-ort { display: flex; align-items: center; gap: 10px; }
+  .p-am-ort[hidden] { display: none; }
+  .p-am-ort h2 { flex: 1; min-width: 0; font-size: 19px; line-height: 24px; font-weight: 800; letter-spacing: -0.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .p-alle { height: 34px; padding: 0 13px; border: 0; border-radius: 17px; background: var(--creme); box-shadow: 0 0 0 0.5px rgba(22, 19, 15, 0.08), 0 4px 16px rgba(22, 19, 15, 0.12); color: var(--tinte); font: inherit; font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 6px; cursor: pointer; }
+  /* Satz mittig im Platz der Momente, optional mit unterstrichenem Link (ProfilHinweis). */
+  .p-hinweis { padding: 40px 28px 24px; display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
+  .p-hinweis[hidden] { display: none; }
+  .p-hinweis p { max-width: 300px; font-size: 15px; line-height: 22px; font-weight: 500; color: var(--tinte-2); }
+  .p-link { min-height: 44px; display: flex; align-items: center; gap: 4px; font-size: 15px; font-weight: 800; text-decoration: underline; }
+  .p-nochmal { min-height: 44px; border: 0; background: none; color: var(--lila); font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+  /* Solange es lädt: Kreisel wie ActivityIndicator. */
+  .p-laden { width: 22px; height: 22px; margin: 48px auto 0; border-radius: 50%; border: 2.5px solid rgba(22, 19, 15, 0.15); border-top-color: var(--tinte); animation: p-dreh 0.8s linear infinite; }
+  .p-laden[hidden] { display: none; }
+  @keyframes p-dreh { to { transform: rotate(360deg); } }
+  .fuss.mittig.p-fuss { padding: 36px 20px 0; }
+  .fuss.mittig.p-fuss nav { font-size: 13px; }
+  .fuss.mittig.p-fuss a { color: var(--tinte-3); }
+</style>
+</head>
+<body>
+  <div class="m-landkarte p-karte" id="karte" role="group" aria-label="Karte mit den Momenten"></div>
+
+  <main class="p-seite">
+    <a class="p-marke" href="../" aria-label="DropChat Startseite"><img src="../app-icon.svg" alt="" />DropChat</a>
+    <section class="p-panel" id="panel" aria-labelledby="name">
+      <div class="p-avatar" id="avatar"></div>
+      <h1 class="p-name" id="name"></h1>
+      <p class="p-unter" id="droptag"></p>
+      <div class="p-inhalt">
+        <div class="p-laden" id="laden" role="status" aria-label="Lade das Profil"></div>
+        <div class="p-hinweis" id="hinweis" hidden>
+          <p id="hinweisSatz"></p>
+          <button type="button" class="p-nochmal" id="nochmal" hidden>Erneut versuchen</button>
+        </div>
+        <div class="p-am-ort" id="amOrt" hidden>
+          <h2 id="amOrtName"></h2>
+          <button type="button" class="p-alle" id="alle" aria-label="Alle Momente zeigen">Alle Momente<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
+        </div>
+        <div class="p-raster" id="raster"></div>
+        <div class="p-hinweis" id="rest" hidden>
+          <p id="restSatz"></p>
+          <a class="p-link" id="inApp" href="../app/">In der App ansehen<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></a>
+        </div>
+      </div>
+      <footer class="fuss mittig p-fuss">
+        <nav aria-label="Weitere Seiten">
+          <a href="../">Was ist DropChat?</a>
+          <a href="../impressum.html">Impressum</a>
+          <a href="../datenschutz.html">Datenschutz</a>
+        </nav>
+      </footer>
+    </section>
+  </main>
+
+  <div class="unten-leiste" id="unten" hidden>
+    <a class="unten-knopf" id="chatten" href="../app/"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5c4.7 0 8.5 2.9 8.5 6.6s-3.8 6.6-8.5 6.6c-1 0-2-.13-2.9-.38L4.6 19l1.2-3.3C4.3 14.5 3.5 12.9 3.5 11.1c0-3.7 3.8-6.6 8.5-6.6z" /></svg>Chatten</a>
+  </div>
+
+  <script src="../store.js"></script>
+  <script src="../kategorie-pixel.js"></script>
+  <script src="../momente.js"></script>
+  <script>
+    // Daten holt die Edge Function profil-link (ohne Anmeldung, App-Repo supabase/functions/profil-link). Sie liefert höchstens
+    // die 12 neuesten Momente und die Gesamtzahl (momente_gesamt). Die stehen hier alle wie in der App; ältere gibt es in der App.
+    var FUNKTION = 'https://egrepwynlnfkkrlnessa.supabase.co/functions/v1/profil-link';
+    var OBEN = 232; // Oberkante des Panels (wie PersonProfil)
+    var $ = function (id) { return document.getElementById(id); };
+
+    // Panel-Inhalt je Zustand: lädt, ein Satz (nicht gefunden, Fehler, keine Momente) oder die Momente.
+    function hinweis(satz, nochmal) {
+      $('laden').hidden = true;
+      $('hinweis').hidden = !satz;
+      $('hinweisSatz').textContent = satz || '';
+      $('nochmal').hidden = !nochmal;
+    }
+
+    // „Chatten“ (unten, wie in der App) und „In der App ansehen“ führen zum Profil in DropChat. Mit der App auf dem iPhone öffnet
+    // schon der Link selbst die App (Universal Link, .well-known/apple-app-site-association), dann kommt diese Seite gar nicht.
+    // Instagram und Co. öffnen Links aber in ihrem eigenen Browser: Dort versuchen beide Knöpfe die App mit
+    // dropchat://profil?u=…; bleibt die Seite sichtbar, fehlt die App und es geht in den App Store. In Safari ginge dieser Versuch
+    // ohne App mit einer Fehlermeldung schief, dort (und auf Android und am Computer) führen sie gleich in den Store.
+    var IPHONE = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    var IN_APP_BROWSER = /Instagram|FBAN|FBAV|Barcelona|musical_ly|BytedanceWebview|Snapchat|LinkedInApp/.test(navigator.userAgent);
+
+    function zurApp(droptag) {
+      var store = storeZiel() || '../app/';
+      ['chatten', 'inApp'].forEach(function (id) {
+        var link = $(id);
+        link.href = store;
+        if (!IPHONE || !IN_APP_BROWSER) return;
+        link.onclick = function (e) {
+          e.preventDefault();
+          var weg = false;
+          document.addEventListener('visibilitychange', function () { if (document.hidden) weg = true; }, { once: true });
+          setTimeout(function () { if (!weg && !document.hidden) location.href = store; }, 1500);
+          location.href = 'dropchat://profil?u=' + encodeURIComponent(droptag);
+        };
+      });
+    }
+
+    // Ohne Bild wie in der App: dunkler Kreis mit der Linien-Figur.
+    function ohneBild() {
+      $('avatar').innerHTML = '<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"></path></svg>';
+    }
+
+    function profilZeigen(p) {
+      var name = String(p.name || p.droptag);
+      var vorname = name.split(/\s+/)[0];
+      var momente = Array.isArray(p.momente) ? p.momente : [];
+      var rest = Math.max(Number(p.momente_gesamt) || 0, momente.length) - momente.length;
+      var heute = heuteInWien();
+      zurApp(p.droptag);
+      document.title = name + ' (€' + p.droptag + ') – DropChat';
+      $('name').textContent = name;
+      $('droptag').textContent = '€' + p.droptag;
+      $('unten').hidden = false;
+      $('panel').classList.add('mit-chatten');
+
+      if (typeof p.profilbild === 'string' && p.profilbild.indexOf('https://') === 0) {
+        var bild = document.createElement('img');
+        bild.alt = 'Profilbild von ' + name;
+        bild.referrerPolicy = 'no-referrer';
+        bild.onerror = ohneBild;
+        bild.src = p.profilbild;
+        $('avatar').replaceChildren(bild);
+      } else {
+        ohneBild();
+      }
+
+      hinweis(momente.length ? '' : name + ' hat noch keine Momente.');
+      $('restSatz').textContent = 'Noch ' + rest + (rest === 1 ? ' Moment' : ' Momente') + ' von ' + vorname + ' siehst du in DropChat.';
+
+      // Eine Karte antippen: die Karte oben fliegt zu ihrem Ort, die Seite rollt hoch, damit man ihn sieht.
+      var karten = momente.map(function (m) {
+        var k = momentKarte(m, heute);
+        k.addEventListener('click', function () {
+          karte.zeigen(m);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        return k;
+      });
+      // Nur die Momente an einem Ort (Pin angetippt), null: alle.
+      function liste(ort) {
+        $('amOrt').hidden = !ort;
+        $('rest').hidden = !!ort || rest <= 0;
+        if (ort) $('amOrtName').textContent = momente[ort.ids[0]].ort || 'Moment';
+        $('raster').replaceChildren.apply($('raster'), ort ? ort.ids.map(function (i) { return karten[i]; }) : karten);
+      }
+      $('alle').onclick = function () { liste(null); };
+      liste(null);
+
+      var karte = momentLandkarte($('karte'), momentOrte(momente), {
+        unten: Math.max(0, $('karte').clientHeight - OBEN),
+        untenPins: 56, // darüber ragt das Profilbild
+        onPin: liste,
+      });
+    }
+
+    function nichtGefunden(droptag) {
+      $('name').textContent = 'Nicht gefunden';
+      $('droptag').textContent = droptag ? '€' + droptag : '';
+      ohneBild();
+      hinweis('Vielleicht hat sich der DropTag geändert, oder das Profil ist nicht öffentlich. Frag bei der Person nach, die dir den Link geschickt hat.');
+    }
+
+    function profilLaden() {
+      hinweis('');
+      $('laden').hidden = false;
+      var droptag = (new URLSearchParams(location.search).get('u') || '').replace(/^[€@]/, '').trim();
+      if (!droptag) return nichtGefunden('');
+      fetch(FUNKTION + '?u=' + encodeURIComponent(droptag))
+        .then(function (r) {
+          if (r.status === 404) return null;
+          if (r.status === 429) throw Object.assign(new Error('Zu viele Anfragen'), { zuViele: true });
+          if (!r.ok) throw new Error('Antwort ' + r.status);
+          return r.json();
+        })
+        .then(function (p) { return p && p.droptag ? profilZeigen(p) : nichtGefunden(droptag); })
+        .catch(function (fehler) {
+          console.error('Profil nicht geladen', fehler);
+          hinweis(fehler.zuViele ? 'Gerade sind es zu viele Anfragen. Warte kurz und versuch es noch einmal.' : 'Das hat nicht geklappt. Bitte versuch es gleich noch einmal.', true);
+        });
+    }
+
+    $('nochmal').onclick = profilLaden;
+    profilLaden();
+  </script>
+  <script src="../aufruf.js" defer></script>
+</body>
+</html>

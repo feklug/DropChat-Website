@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>DropChat – Geld unter Freunden, direkt im Chat</title>
-<meta name="description" content="DropChat: Ausgaben mit Freunden teilen, Forderungen schicken und direkt im Chat abrechnen." />
+<title>DropChat – der Messenger für Geld</title>
+<meta name="description" content="DropChat ist der Messenger für Geld: Ausgaben teilen, Anteile im Chat fordern und aus einer Zahlung einen Moment machen. It's all about the moment." />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="DropChat – Geld unter Freunden, direkt im Chat" />
-<meta property="og:description" content="DropChat: Ausgaben mit Freunden teilen, Forderungen schicken und direkt im Chat abrechnen." />
+<meta property="og:title" content="DropChat – it's all about the moment." />
+<meta property="og:description" content="Der Messenger für Geld: Ausgaben teilen, Anteile im Chat fordern und aus einer Zahlung einen Moment machen." />
 <meta property="og:site_name" content="DropChat" />
 <meta property="og:image" content="https://getdrop.chat/og-vorschau.png" />
 <meta property="og:image:width" content="1200" />
@@ -21,17 +21,43 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Silkscreen&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="styles.css?v=2026-12-23" />
 <script src="store.js"></script>
+<style>
+  /* Startseite: mobil zuerst. Nur Marke, „it's all about the moment.“, ein Satz und der Knopf, darunter das Rechtliche. */
+  .s-seite { width: 100%; max-width: 640px; margin: 0 auto; padding: 0 24px; }
+  .s-held { padding: 40px 0 8px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .s-held .s-saturn { display: block; width: min(100%, 360px); height: auto; margin: 4px auto 0; }
+  .s-wortmarke { margin-top: 14px; font-size: 22px; line-height: 1; font-weight: 800; letter-spacing: -0.05em; }
+  .s-wortmarke span { display: block; margin-top: 4px; font-size: 14px; font-weight: 500; letter-spacing: -0.01em; color: var(--tinte-2); }
+  .s-titel { margin-top: 26px; font-size: min(52px, 12.6vw); line-height: 0.98; font-weight: 800; letter-spacing: -0.055em; }
+  .s-unter { max-width: 440px; margin-top: 18px; font-size: 17px; line-height: 1.5; color: var(--tinte-2); }
+  .s-knopf { max-width: 342px; margin-top: 26px; }
+  .s-geraete { margin-top: 10px; font-family: var(--stempel); font-size: 11px; line-height: 16px; color: var(--tinte-3); }
+  .s-seite + .fuss { padding-top: 64px; }
+  @media (min-width: 800px) {
+    .s-held { padding-top: 64px; }
+    .s-held .s-saturn { width: 440px; }
+    .s-wortmarke { font-size: 28px; }
+    .s-wortmarke span { font-size: 16px; }
+    .s-titel { font-size: 76px; }
+    .s-unter { font-size: 19px; max-width: 520px; }
+  }
+</style>
 </head>
 <body>
-  <main class="mitte">
-    <div class="saturn">
-      <img src="saturn.svg" alt="" width="361" height="213" />
-      <h1><b>dropchat</b><span>der Messenger für Geld</span></h1>
-    </div>
-    <a class="pfeil-link" id="laden" href="#" hidden>DropChat laden<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></a>
-  </main>
+  <div class="s-seite">
+    <main>
+      <section class="s-held">
+        <img class="s-saturn" src="saturn.svg" alt="" width="361" height="213" />
+        <p class="s-wortmarke">dropchat<span>der Messenger für Geld</span></p>
+        <h1 class="s-titel">it's all about the <span class="marker">moment.</span></h1>
+        <p class="s-unter">Teile Ausgaben mit deinen Freunden, fordere deinen Anteil direkt im Chat und mach aus einer Zahlung einen Moment.</p>
+        <a class="knopf s-knopf" href="app/" data-store>DropChat laden</a>
+        <span class="s-geraete">für iPhone und Android</span>
+      </section>
+    </main>
+  </div>
 
   <footer class="fuss mittig">
     <nav aria-label="Rechtliches">
@@ -43,7 +69,13 @@
     <span class="fuss-marke">© 2026 DropChat FlexKapG</span>
   </footer>
 
-  <script>storeZeigen(true);</script>
+  <script>
+    // „DropChat laden“ führt direkt in den passenden Store; ohne Store-Link (oder ohne JavaScript) über /app.
+    (function () {
+      var ziel = storeZiel();
+      if (ziel) document.querySelectorAll('[data-store]').forEach(function (a) { a.href = ziel; });
+    })();
+  </script>
   <script src="aufruf.js" defer></script>
 </body>
 </html>

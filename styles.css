@@ -21,6 +21,12 @@
   --leise: #a39c8f;
   --lila: #7a2fc4;
   --weiss: #ffffff;
+  /* Weitere Töne der App (stil.ts): fremde Karten, helle lila Flächen, Textmarker, Grund unter der Karte. */
+  --karte: #f6f3ed;
+  --akzent-hell: #ece3f6;
+  --markierung: #d7c2ee;
+  --landkarte: #f1eee7;
+  --haarlinie: rgba(22, 19, 15, 0.12);
 
   --schatten: 4px 4px 0 var(--tinte);
   --linie: 1.5px solid var(--tinte);
@@ -262,8 +268,9 @@ a:hover {
 }
 
 .titel h1 {
-  /* Lange Wörter wie „Datenschutzerklärung“ passen auch auf schmalen Handys in eine Zeile. */
-  font-size: min(36px, 9.2vw);
+  /* Lange Wörter wie „Datenschutzerklärung“ (rund 9,7 Schriftgrößen breit) passen auch auf schmalen Handys in eine Zeile:
+     Breite abzüglich 2 × 24 px Rand, geteilt durch 10. */
+  font-size: min(36px, calc((100vw - 48px) / 10));
   line-height: 1;
   font-weight: 800;
   letter-spacing: -0.045em;
@@ -711,4 +718,381 @@ a:hover {
   .bereich dd {
     font-size: 15px;
   }
+}
+
+/* Platzhalter in Rechtstexten, die vor dem Hochladen ausgefüllt werden müssen (fällt absichtlich auf). */
+mark.offen {
+  background: #ffe066;
+  color: var(--tinte);
+  padding: 0 3px;
+  border-radius: 3px;
+}
+
+/* ── Momente im Profil: kleine Karten „Papier“ wie in der App (src/ui/MomentKarte.tsx, „klein“) ── */
+
+/* Papier mit 5 px Rand ums Foto, Haarlinie, warmer weicher Schatten. */
+.m-karte {
+  min-width: 0;
+  padding: 5px;
+  border-radius: 20px;
+  border: 0.5px solid var(--haarlinie);
+  background: var(--creme);
+  box-shadow: 0 14px 32px -12px rgba(70, 48, 18, 0.26), 0 1px 2px rgba(22, 19, 15, 0.06);
+  cursor: pointer;
+}
+
+.m-bildteil {
+  position: relative;
+}
+
+.m-bild {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border-radius: 15px;
+  overflow: hidden;
+  background: var(--landkarte);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Bis zu drei Fotos nebeneinander: waagrecht wischen, jedes rastet ganz ein (wie in der App). */
+.m-fotos {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.m-fotos::-webkit-scrollbar {
+  display: none;
+}
+
+.m-fotos > img {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+
+/* Mehrere Fotos: dezente Punkte unten in der Mitte, der weiße zeigt das sichtbare. */
+.m-punkte {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 7px;
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  pointer-events: none;
+}
+
+.m-punkt {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  box-shadow: 0 0 3px rgba(22, 19, 15, 0.3);
+}
+
+.m-punkt.an {
+  background: #ffffff;
+}
+
+/* Ohne Foto: der Pin, seine Spitze zeigt auf die Mitte. */
+.m-bild.ohne-foto .m-pin {
+  margin-bottom: 67px;
+}
+
+/* Händler-Logo oder Kategorie halb über der unteren Fotokante. */
+.m-symbol {
+  position: absolute;
+  left: 8px;
+  bottom: -16px;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  border: 0.5px solid var(--haarlinie);
+  background: var(--creme);
+  box-shadow: 0 6px 14px rgba(70, 48, 18, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Logos wie in der App: ganz und mittig auf zwei Dritteln, weißer Grund. */
+.mit-logo {
+  background: var(--weiss) !important;
+}
+
+.mit-logo img {
+  width: 66%;
+  height: 66%;
+  object-fit: contain;
+}
+
+.m-texte {
+  padding: 21px 4px 3px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Händler (sonst Ort) und rechts der verdeckte Betrag. */
+.m-kopf {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.m-titel,
+.m-betrag {
+  font-size: 14px;
+  line-height: 16px;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+}
+
+.m-titel {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.m-betrag {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* Kategorie links, Datum rechts, in der Stempelschrift. */
+.m-unten {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.m-stempel {
+  min-width: 0;
+  font-family: var(--stempel);
+  font-size: 8px;
+  line-height: 11px;
+  color: var(--tinte-3);
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.m-datum {
+  flex-shrink: 0;
+}
+
+/* Pin wie MomentPin: Foto hochkant im Papierrahmen, Spitze in Creme; oben und seitlich Platz für die Anzahl. */
+.m-pin {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 12px 0;
+}
+
+.m-pin-rahmen {
+  position: relative;
+  width: 40px;
+  height: 53px;
+  padding: 2.5px;
+  border-radius: 12px;
+  border: 0.5px solid var(--haarlinie);
+  background: var(--creme);
+  box-shadow: 0 7px 16px rgba(70, 48, 18, 0.22), 0 1px 2px rgba(22, 19, 15, 0.1);
+}
+
+.m-pin-foto {
+  width: 100%;
+  height: 100%;
+  border-radius: 9.5px;
+  overflow: hidden;
+  background: var(--creme);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.m-pin-bild {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.m-anzahl {
+  position: absolute;
+  top: -8px;
+  right: -12px;
+  min-width: 22px;
+  height: 19px;
+  padding: 0 4px;
+  border-radius: 10px;
+  border: 2px solid var(--creme);
+  background: var(--tinte);
+  color: var(--creme);
+  font-size: 10.5px;
+  line-height: 13px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.m-pin-spitze {
+  width: 0;
+  height: 0;
+  margin-top: -1px;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 7px solid var(--creme);
+}
+
+/* Papier-Landkarte (momente.js): gekipptes Raster, oben verblasst es zum Horizont. */
+.m-landkarte {
+  position: relative;
+  overflow: hidden;
+  background: var(--landkarte);
+}
+
+.m-landkarte canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.m-horizont {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 42%;
+  background: linear-gradient(to bottom, var(--landkarte) 8%, rgba(241, 238, 231, 0));
+  pointer-events: none;
+}
+
+.m-pins {
+  position: absolute;
+  inset: 0;
+}
+
+.m-pin-knopf {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  background: none;
+  transform: translate(-50%, -100%);
+  cursor: pointer;
+}
+
+.m-pin-knopf:focus-visible {
+  border-radius: 12px;
+}
+/* Apple Karten (momente.js): blendet über die Papier-Landkarte, sobald Apple das Token angenommen hat. Darüber der Papierton
+   der App mit „multiply“, wie in ProfilKarte.ios.tsx (Apples Farben bleiben, nur wärmer; Pins und Logo auch). */
+.m-apple {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s ease;
+}
+.m-apple.da {
+  opacity: 1;
+  pointer-events: auto;
+}
+.m-apple-karte {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.m-ton {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: #efebe3;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+/* Apple setzt die Pins selbst (Unterkante mittig auf den Ort). */
+.m-pin-knopf.m-pin-apple {
+  position: relative;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .m-apple {
+    transition: none;
+  }
+}
+
+/* ── Unten fixiert: lila Knopf über leichtem Papier-Verlauf (wie „Chatten“ im Profil der App) ── */
+
+.unten-leiste {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
+  pointer-events: none;
+}
+
+.unten-leiste::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -40px;
+  bottom: 0;
+  background: linear-gradient(to top, rgba(239, 235, 227, 0.86) 0%, rgba(239, 235, 227, 0.72) 55%, rgba(239, 235, 227, 0) 100%);
+}
+
+.unten-knopf {
+  position: relative;
+  pointer-events: auto;
+  max-width: 440px;
+  height: 58px;
+  margin: 0 auto;
+  border-radius: 29px;
+  background: var(--lila);
+  color: var(--weiss);
+  box-shadow: 0 4px 14px rgba(122, 47, 196, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.2px;
+  text-decoration: none;
+}
+
+.unten-knopf:hover {
+  color: var(--weiss);
+  background: #6a27ab;
+}
+
+/* Textmarker wie auf den Store-Bildern (helles Lila hinter Wörtern). */
+.marker {
+  padding: 0 0.12em;
+  border-radius: 0.14em;
+  background: var(--markierung);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
