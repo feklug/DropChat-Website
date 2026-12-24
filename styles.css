@@ -1049,18 +1049,21 @@ mark.offen {
   right: 0;
   bottom: 0;
   z-index: 20;
-  padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
+  padding: 12px 20px calc(16px + env(safe-area-inset-bottom));
+  /* Deckend: Safari (iOS 26) färbt seine Leiste unten nach dem unteren Rand der Seite, so Papier statt Lila. */
+  background: var(--papier);
   pointer-events: none;
 }
 
+/* Darüber ein kurzer Verlauf, die Momente dahinter bleiben zu erahnen. */
 .unten-leiste::before {
   content: '';
   position: absolute;
   left: 0;
   right: 0;
   top: -40px;
-  bottom: 0;
-  background: linear-gradient(to top, rgba(239, 235, 227, 0.86) 0%, rgba(239, 235, 227, 0.72) 55%, rgba(239, 235, 227, 0) 100%);
+  height: 40px;
+  background: linear-gradient(to top, var(--papier), rgba(239, 235, 227, 0));
 }
 
 .unten-knopf {

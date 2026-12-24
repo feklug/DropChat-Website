@@ -20,23 +20,38 @@
 <link rel="icon" href="../favicon.png" type="image/png" />
 <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
 <meta name="theme-color" content="#EFEBE3" />
+<!-- Safari: Banner „Öffnen“ bzw. „Laden“, falls der Link die App nicht selbst öffnet (z. B. in die Adresszeile getippt).
+     app-argument öffnet in DropChat gleich das Profil (wie dropchat://profil?u=… aus dem Browser von Instagram). -->
+<meta name="apple-itunes-app" content="app-id=6799634479" id="appBanner" />
+<script>
+  (function () {
+    var u = (new URLSearchParams(location.search).get('u') || '').replace(/^[€@]/, '').trim();
+    if (u) document.getElementById('appBanner').content = 'app-id=6799634479, app-argument=dropchat://profil?u=' + encodeURIComponent(u);
+  })();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Silkscreen&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../styles.css?v=2026-12-23" />
+<link rel="stylesheet" href="../styles.css?v=2026-12-24" />
 <style>
   /* Profil wie in der iPhone-App (4.1 Profil Person: PersonProfil.tsx, MomentProfil.tsx): die Karte füllt die Seite und steht
      still, darüber ab 232 px das Panel mit Profilbild halb über der Kante, Name, €DropTag und den Momenten zu zweit. Beim
      Scrollen schiebt sich das Panel über die Karte. Unten fixiert „Chatten“. */
-  body { background: var(--landkarte); }
-  .p-karte { position: fixed; inset: 0; z-index: 0; }
+  /* Die Karte oben rund wie das Sheet in der App. */
+  .p-karte { position: fixed; inset: 0; z-index: 0; border-radius: 28px 28px 0 0; }
   /* Die Seite über der Karte lässt Finger und Maus zur Karte durch, nur das Panel und der Knopf oben nehmen sie. */
   .p-seite { position: relative; z-index: 1; pointer-events: none; }
   .p-seite > * { pointer-events: auto; }
-  /* Statt X und „…“ des Sheets: DropChat als Glasknopf oben links. */
-  .p-marke { position: absolute; top: calc(12px + env(safe-area-inset-top)); left: 16px; height: 40px; padding: 0 14px 0 6px; border-radius: 20px; background: rgba(251, 246, 236, 0.72); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); box-shadow: 0 0 0 0.5px rgba(22, 19, 15, 0.08), 0 4px 16px rgba(22, 19, 15, 0.12); display: flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 800; letter-spacing: -0.3px; text-decoration: none; }
-  .p-marke:hover { color: var(--tinte); }
-  .p-marke img { width: 28px; height: 28px; border-radius: 8px; }
+  /* Statt X und „…“ des Sheets zwei runde Glasknöpfe wie in der App: links DropChat (zur Startseite), rechts „…“ mit Melden. */
+  .p-knopf { position: absolute; top: calc(16px + env(safe-area-inset-top)); width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: rgba(251, 246, 236, 0.78); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); box-shadow: 0 0 0 0.5px rgba(22, 19, 15, 0.08), 0 4px 16px rgba(22, 19, 15, 0.12); color: var(--tinte); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+  .p-knopf.links { left: 16px; }
+  .p-knopf.rechts { right: 16px; }
+  .p-knopf img { width: 16px; height: 21px; image-rendering: pixelated; }
+  /* Menü unter „…“ wie in der App, hier nur „Melden“. */
+  .p-menue { position: absolute; top: calc(68px + env(safe-area-inset-top)); right: 16px; min-width: 200px; padding: 6px; border-radius: 18px; background: rgba(251, 246, 236, 0.9); -webkit-backdrop-filter: blur(20px) saturate(1.4); backdrop-filter: blur(20px) saturate(1.4); box-shadow: 0 0 0 0.5px rgba(22, 19, 15, 0.08), 0 10px 30px rgba(22, 19, 15, 0.18); }
+  .p-menue[hidden] { display: none; }
+  .p-menue a { height: 44px; padding: 0 12px; border-radius: 12px; display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: 16px; font-weight: 500; text-decoration: none; }
+  .p-menue a:hover { color: var(--tinte); background: rgba(22, 19, 15, 0.06); }
   .p-panel { position: relative; max-width: 480px; min-height: calc(100vh - 232px); min-height: calc(100dvh - 232px); margin: 232px auto 0; padding-bottom: 40px; border-radius: 30px 30px 0 0; background: var(--papier); box-shadow: 0 -6px 24px rgba(22, 19, 15, 0.1); }
   .p-panel.mit-chatten { padding-bottom: calc(100px + 82px + env(safe-area-inset-bottom)); }
   .p-avatar { position: absolute; top: -52px; left: 50%; width: 96px; height: 96px; margin-left: -48px; border-radius: 50%; overflow: hidden; background: var(--tinte); box-shadow: 0 0 0 0.5px rgba(22, 19, 15, 0.08), 0 4px 16px rgba(22, 19, 15, 0.12); display: flex; align-items: center; justify-content: center; }
@@ -72,7 +87,11 @@
   <div class="m-landkarte p-karte" id="karte" role="group" aria-label="Karte mit den Momenten"></div>
 
   <main class="p-seite">
-    <a class="p-marke" href="../" aria-label="DropChat Startseite"><img src="../app-icon.svg" alt="" />DropChat</a>
+    <a class="p-knopf links" href="../" aria-label="DropChat Startseite"><img src="../tropfen.svg" alt="" /></a>
+    <button type="button" class="p-knopf rechts" id="mehr" aria-label="Mehr" aria-haspopup="menu" aria-expanded="false" aria-controls="menue"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2" /><circle cx="12" cy="12" r="2" /><circle cx="19" cy="12" r="2" /></svg></button>
+    <div class="p-menue" id="menue" role="menu" hidden>
+      <a role="menuitem" id="melden" href="mailto:info@getdrop.chat">Melden<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4.5c4.5-2.5 8.5 2.5 14 0v9c-5.5 2.5-9.5-2.5-14 0" /></svg></a>
+    </div>
     <section class="p-panel" id="panel" aria-labelledby="name">
       <div class="p-avatar" id="avatar"></div>
       <h1 class="p-name" id="name"></h1>
@@ -233,6 +252,24 @@
         });
     }
 
+    // „…“ öffnet das Menü, antippen daneben oder Esc schließt es.
+    function menue(auf) {
+      $('menue').hidden = !auf;
+      $('mehr').setAttribute('aria-expanded', String(auf));
+    }
+    $('mehr').onclick = function (e) {
+      e.stopPropagation();
+      menue($('menue').hidden);
+    };
+    document.addEventListener('click', function (e) { if (!$('menue').contains(e.target)) menue(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') menue(false); });
+    // Melden: Besucher sind nicht angemeldet (in der App meldet die Funktion melden), darum eine E-Mail mit dem Profil-Link.
+    $('melden').onclick = function () {
+      var droptag = (new URLSearchParams(location.search).get('u') || '').replace(/^[€@]/, '').trim();
+      this.href = 'mailto:info@getdrop.chat?subject=' + encodeURIComponent('Profil melden: €' + droptag) +
+        '&body=' + encodeURIComponent('Ich möchte dieses Profil melden:\n' + location.href.split('#')[0] + '\n\nGrund:\n');
+      menue(false);
+    };
     $('nochmal').onclick = profilLaden;
     profilLaden();
   </script>
