@@ -1,1 +1,13 @@
-
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["H5PPB2BU55.com.feklug.dropchat"],
+        "components": [
+          { "/": "/profil", "?": { "u": "?*" }, "comment": "Profil-Link aus der App (Link kopieren), öffnet das Profil in DropChat" },
+          { "/": "/profil/", "?": { "u": "?*" }, "comment": "dasselbe mit Schrägstrich" }
+        ]
+      }
+    ]
+  }
+}
